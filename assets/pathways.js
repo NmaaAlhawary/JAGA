@@ -3262,6 +3262,10 @@ const PATHWAYS = [
   }
 ];
 
+// colour families from the JAGA palette: burgundy (leadership), teal (gov dev), gold (digital practice).
+// the pathway uses the base shade; its courses cycle through lighter/darker shades of the same colour.
+const FAMILY = { 'ai-leadership': 'bu', 'ai-gov-dev': 'te', 'ai-digital-practice': 'go' };
+PATHWAYS.forEach(p => { const f = FAMILY[p.id]; if (!f) return; p.thumb = f + '0'; p.modules.forEach((m, i) => { m.thumb = f + (1 + i % 3); }); });
 const blockCount = p => p.modules.reduce((n, m) => n + m.blocks.en.length, 0);
 const moduleTitle = m => t(m.short || m.title);
 const findPathway = id => PATHWAYS.find(p => p.id === id) || PATHWAYS[0];
