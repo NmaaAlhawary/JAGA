@@ -9,27 +9,26 @@
 <title>Training Pathways | JAGA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Kufi+Arabic:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/jaga.css">
+<link rel="stylesheet" href="../assets/jaga.css?v=20261130c">
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-<script src="../assets/pathways.js"></script>
+<script src="../assets/pathways.js?v=20261130"></script>
 <!--PAGE_STYLE:pathways--><style>
   /* 1. title */
-  .pw-hero { background: radial-gradient(900px 420px at 85% 0%, #fff 0%, rgba(255,255,255,0) 60%), linear-gradient(180deg, var(--cream), #f2e8e5); padding: 72px 0 64px; position: relative; overflow: hidden; }
-  .pw-hero::before { content: ""; position: absolute; inset-inline-start: -80px; top: -60px; width: 420px; height: 380px; background: url(../assets/jaga-mark.png) center/contain no-repeat; opacity: .06; }
-  .pw-hero .container { position: relative; z-index: 1; display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: end; }
-  .pw-hero .kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: var(--maroon); margin-bottom: 14px; }
-  .pw-hero .kicker::before { content: ""; width: 28px; height: 2px; background: var(--maroon); border-radius: 2px; }
-  .pw-hero h1 { font-size: 48px; line-height: 1.3; }
-  .pw-hero p { color: var(--ink-2); font-size: 17.5px; margin-top: 12px; max-width: 620px; }
-  .pw-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .pw-stats div { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 16px; text-align: center; box-shadow: 0 10px 24px rgba(58,0,0,.06); }
-  .pw-stats [data-lucide] { width: 22px; height: 22px; color: var(--maroon); margin-bottom: 6px; }
-  .pw-stats b { display: block; font-family: var(--font-head); font-size: 32px; font-weight: 800; color: var(--maroon); line-height: 1.2; }
-  .pw-stats span { font-size: 13.5px; color: var(--ink-2); }
+  .pw-hero { background: linear-gradient(135deg, var(--maroon-900), var(--maroon)); color: #fff; padding: 60px 0 40px; position: relative; overflow: hidden; }
+  .pw-hero::before { content: ""; position: absolute; inset-inline-start: -60px; top: -80px; width: 380px; height: 380px; background: url(../assets/jaga-mark-white.png) center/contain no-repeat; opacity: .07; pointer-events: none; }
+  .pw-hero .container { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: end; gap: 40px; }
+  .pw-hero .kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: var(--gold); margin-bottom: 12px; }
+  .pw-hero .kicker::before { content: ""; width: 28px; height: 2px; background: var(--gold); border-radius: 2px; }
+  .pw-hero h1 { color: #fff; font-size: 44px; line-height: 1.3; }
+  .pw-hero p { color: #f0d0d0; font-size: 16.5px; margin-top: 10px; max-width: 620px; }
+  .pw-stats { display: flex; gap: 40px; }
+  .pw-stats div { text-align: end; }
+  .pw-stats b { display: block; font-family: var(--font-head); font-size: 40px; font-weight: 800; line-height: 1; color: #fff; }
+  .pw-stats span { font-size: 14px; color: #f0d0d0; }
 
   /* 2. pathway tiles */
-  .pw-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 420px)); gap: 24px; justify-content: center; }
-  .pw-tile { position: relative; min-height: 0; border-radius: 24px; overflow: hidden; color: #fff; padding: 24px 26px 22px; display: flex; flex-direction: column; gap: 10px; transition: .35s ease; box-shadow: 0 16px 40px rgba(58,0,0,.16); isolation: isolate; }
+  .pw-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 420px)); gap: 36px; justify-content: center; }
+  .pw-tile { position: relative; min-height: 0; border-radius: 24px; overflow: hidden; color: #fff; padding: 34px 34px 30px; display: flex; flex-direction: column; gap: 16px; transition: .35s ease; box-shadow: 0 16px 40px rgba(58,0,0,.16); isolation: isolate; }
   .pw-tile:hover { transform: translateY(-8px); box-shadow: 0 34px 70px rgba(58,0,0,.28); }
   .pw-tile::before { content: ""; position: absolute; z-index: -1; inset-inline-end: -50px; bottom: -60px; width: 240px; height: 210px; background: url(../assets/jaga-mark-white.png) center/contain no-repeat; opacity: .12; transition: transform .8s ease; }
   .pw-tile:hover::before { transform: rotate(30deg) scale(1.06); }
@@ -38,12 +37,13 @@
   .pw-tile .ico { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); backdrop-filter: blur(6px); }
   .pw-tile .ico [data-lucide] { width: 24px; height: 24px; stroke-width: 1.5; }
   .pw-tile .field { font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: rgba(0,0,0,.16); border: 1px solid rgba(255,255,255,.18); }
-  .pw-tile h3 { color: #fff; font-size: 21px; line-height: 1.4; margin-top: 4px; }
+  .pw-tile h3 { color: #fff; font-size: 21px; line-height: 1.45; margin-top: 10px; }
   .pw-tile p { color: rgba(255,255,255,.86); font-size: 13.5px; line-height: 1.75; }
   .pw-tile .meta { display: flex; gap: 8px; flex-wrap: wrap; }
-  .pw-tile .meta span { display: inline-flex; align-items: center; gap: 6px; color: #fff; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.2); }
-  .pw-tile .meta [data-lucide] { width: 13px; height: 13px; }
-  .pw-tile .foot { margin-top: auto; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.18); display: flex; justify-content: space-between; align-items: center; }
+  .pw-tile .meta span { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 99px; background: var(--rose); color: var(--maroon); font-weight: 700; font-size: 13.5px; }
+  .pw-tile .meta span.alt { background: #e6f4ec; color: var(--green); }
+  .pw-tile .meta [data-lucide] { width: 15px; height: 15px; }
+  .pw-tile .foot { margin-top: auto; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.18); display: flex; justify-content: space-between; align-items: center; }
   .pw-tile .see { display: inline-flex; align-items: center; gap: 10px; background: #fff; color: var(--maroon); font-weight: 800; font-size: 13.5px; padding: 9px 18px; border-radius: 999px; box-shadow: 0 10px 22px rgba(0,0,0,.18); transition: .25s; }
   .pw-tile.t5 .see { color: #005623; }
   .pw-tile .see [data-lucide] { width: 16px; height: 16px; transition: .25s; }
@@ -54,7 +54,7 @@
   .pw-tile .price small { font-family: var(--font-body); font-size: 11px; font-weight: 600; color: rgba(255,255,255,.8); }
 
   @media (max-width: 1300px) { .pw-tiles { grid-template-columns: repeat(2, minmax(0, 480px)); } }
-  @media (max-width: 1100px) { .pw-hero .container { grid-template-columns: 1fr; } }
+  @media (max-width: 1100px) { .pw-hero .container { flex-direction: column; align-items: start; } }
   @media (max-width: 860px) { .pw-tiles { grid-template-columns: minmax(0, 560px); } }
   @media (max-width: 680px) { .pw-hero h1 { font-size: 32px; } .pw-tile { padding: 26px 22px; min-height: 0; } .pw-tile h3 { font-size: 23px; } .pw-tile p { max-width: 100%; } .pw-stats b { font-size: 24px; } }
 </style><!--/PAGE_STYLE-->
@@ -86,14 +86,14 @@
     <div>
       <span class="kicker">e-Training Platform</span>
       <h1>Training Pathways</h1>
-      <p>Integrated AI pathways for the public sector — each built from modules and learning blocks delivered through Learn, Collaborate and Apply activities. We are working on adding more pathways soon.</p>
+      <p>Integrated AI pathways for the public sector — each built from courses and learning blocks. We are working on adding more pathways soon.</p>
     </div>
     <div class="pw-stats" id="stats"></div>
   </div>
 </section>
 
 <!-- 2. PATHWAYS -->
-<section style="padding-top:56px">
+<section style="padding:84px 0 110px">
   <div class="container">
     <div class="pw-tiles" id="tiles"></div>
   </div>
@@ -102,7 +102,8 @@
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
-      <div><img src="../assets/jaga-logo-white.png" alt="Jordan Academy for Government Administration" style="height:92px;margin-bottom:16px"><ul><li><a href="#">About Us</a></li><li><a href="pathways.html">Pathways</a></li><li><a href="courses.html">Courses</a></li></ul></div>
+      <div class="f-brand"><img src="../assets/jaga-logo-white.png" alt="Jordan Academy for Government Administration"></div>
+      <div><h4>The Academy</h4><ul><li><a href="#">About Us</a></li><li><a href="pathways.html">Pathways</a></li><li><a href="courses.html">Courses</a></li></ul></div>
       <div><h4>Stay Updated</h4><ul><li><a href="#">News</a></li><li><a href="#">Help Center</a></li><li><a href="#">Contact Us</a></li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="#">Terms of Service</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Data Retention Summary</a></li></ul></div>
       <div><h4>Social Media</h4><div class="socials"><a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a><a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a><a href="#" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a></div></div>
@@ -117,15 +118,21 @@
   const ARROW = LANG === 'ar' ? 'arrow-left' : 'arrow-right';
   const S = ['Training Pathways', 'Training Modules', 'Learning Blocks'];
   document.getElementById('stats').innerHTML = [['route', PATHWAYS.length], ['layers', PATHWAYS.reduce((n, p) => n + p.modules.length, 0)], ['blocks', PATHWAYS.reduce((n, p) => n + blockCount(p), 0)]]
-    .map(([i, n], k) => `<div><i data-lucide="${i}"></i><b>${n}</b><span>${S[k]}</span></div>`).join('');
+    .map(([i, n], k) => `<div><b data-to="${n}">0</b><span>${S[k]}</span></div>`).join('');
   document.getElementById('tiles').innerHTML = PATHWAYS.map(p => `
     <a class="pw-tile ${p.thumb}" href="pathway.html?p=${p.id}">
       <div class="top"><span class="ico"><i data-lucide="${p.icon}"></i></span><span class="field">${t(p.field)}</span></div>
       <h3>${t(p.title)}</h3>
       <p>${t(p.summary)}</p>
-      <div class="meta"><span><i data-lucide="layers"></i> ${p.modules.length} ${t(UI.modules)}</span><span><i data-lucide="blocks"></i> ${blockCount(p)} ${t(UI.blocks)}</span><span><i data-lucide="award"></i> Certificate</span></div>
+      <div class="meta"><span><i data-lucide="layers"></i>${p.modules.length} Courses</span><span class="alt"><i data-lucide="blocks"></i>${blockCount(p)} Blocks</span></div>
       <div class="foot"><span class="see">${t(UI.seePathway)} <i data-lucide="${ARROW}"></i></span><span class="price"><span class="free">${t(UI.free)}</span><small>${t(UI.freeFor)}</small></span></div>
     </a>`).join('');
+  // count-up for the hero numbers
+  document.querySelectorAll('.pw-stats b[data-to]').forEach(el => {
+    const to = +el.dataset.to, dur = 1200, t0 = performance.now();
+    const step = now => { const p = Math.min((now - t0) / dur, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
   lucide.createIcons();
 </script>
 </body>

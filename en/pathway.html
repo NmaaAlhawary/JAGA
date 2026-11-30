@@ -9,9 +9,9 @@
 <title>Emerging Government Leaders Program | JAGA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Kufi+Arabic:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/jaga.css">
+<link rel="stylesheet" href="../assets/jaga.css?v=20261130c">
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-<script src="../assets/pathways.js"></script>
+<script src="../assets/pathways.js?v=20261130"></script>
 <!--PAGE_STYLE:pathway--><style>
   /* 1. hero: field, title, description, price + enrol, facts */
   .p-hero { background: linear-gradient(120deg, var(--maroon-900), var(--maroon) 70%); color: #fff; padding: 64px 0; position: relative; overflow: hidden; }
@@ -176,23 +176,11 @@
   </div>
 </section>
 
-<!-- 6. PATHWAY TEAM -->
-<section>
-  <div class="container">
-    <div class="section-head"><h2>Pathway Team</h2></div>
-    <div class="team">
-      <div class="trainer"><img src="../assets/trainers/tarek-tutunji.png" alt="Prof. Tarek Tutunji"><div class="info"><span class="tag">Engineering</span><h4>Prof. Tarek Tutunji</h4><p>Dean, School of Engineering Technology at HTU</p></div><span class="bar"></span></div>
-      <div class="trainer"><img src="../assets/trainers/sameer-arabasi.png" alt="Dr. Sameer Arabasi"><div class="info"><span class="tag">Research</span><h4>Dr. Sameer Arabasi</h4><p>Ph.D. Associate Professor at HTU</p></div><span class="bar"></span></div>
-      <div class="trainer"><img src="../assets/trainers/moussa-habib.png" alt="Prof. Moussa Habib"><div class="info"><span class="tag">Electrical Engineering</span><h4>Prof. Moussa Habib</h4><p>Assistant to the President for Academic Affairs, Associate Professor of Electrical Engineering at HTU</p></div><span class="bar"></span></div>
-      <div class="trainer"><img src="../assets/trainers/firas-kafiah.png" alt="Dr. Firas Kafiah"><div class="info"><span class="tag">Manufacturing</span><h4>Dr. Firas Kafiah</h4><p>PhD in Mechanical Engineering (Applied materials &amp; manufacturing)</p></div><span class="bar"></span></div>
-    </div>
-  </div>
-</section>
-
 <!--FOOTER--><footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
-      <div><img src="../assets/jaga-logo-white.png" alt="Jordan Academy for Government Administration" style="height:92px;margin-bottom:16px"><ul><li><a href="#">About Us</a></li><li><a href="pathway.html">Pathways</a></li><li><a href="courses.html">Courses</a></li></ul></div>
+      <div class="f-brand"><img src="../assets/jaga-logo-white.png" alt="Jordan Academy for Government Administration"></div>
+      <div><h4>The Academy</h4><ul><li><a href="#">About Us</a></li><li><a href="pathway.html">Pathways</a></li><li><a href="courses.html">Courses</a></li></ul></div>
       <div><h4>Stay Updated</h4><ul><li><a href="#">News</a></li><li><a href="#">Help Center</a></li><li><a href="#">Contact Us</a></li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="#">Terms of Service</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Data Retention Summary</a></li></ul></div>
       <div><h4>Social Media</h4><div class="socials"><a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a><a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a><a href="#" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a></div></div>
@@ -205,8 +193,8 @@
 
 <script>
   const L = {
-    ar: { overview: 'وصف المسار', outcomes: 'مخرجات التعلّم', outLead: 'في نهاية هذا المسار، سيكون المتعلمون قادرين على:', ska: 'المهارات والمعارف والاتجاهات', skills: 'المهارات', knowledge: 'المعارف', attitude: 'الاتجاهات', audience: 'الفئة المستهدفة ومجالات الممارسة', aud2: 'الفئة المستهدفة', fields: 'يدعم المسار التطبيق في المجالات التالية', plan: 'الخطة الدراسية التفصيلية', planNote: 'تعرض الخطة تسلسل الوحدات والكتل. تُنفَّذ كل كتلة من خلال أنشطة «تعلّم» و«تعاون» و«طبّق».', enroll: 'سجّل الآن', inPath: 'الوحدات في هذا المسار', blocksF: 'كتل التعلّم', access: 'وصول غير محدود', cert: 'شهادة إتمام', yes: 'نعم' },
-    en: { overview: 'Pathway Description', outcomes: 'Pathway Learning Outcomes', outLead: 'By the end of this pathway, learners will be able to:', ska: 'Skills, Knowledge and Attitude', skills: 'Skills', knowledge: 'Knowledge', attitude: 'Attitude', audience: 'Target Audience and Field of Practice', aud2: 'Target audience', fields: 'The pathway supports application in the following fields', plan: 'Pathway Detailed Study Plan', planNote: 'The study plan presents the module and block sequence. Each block is implemented through Learn, Collaborate and Apply activities.', enroll: 'Enroll Now', inPath: 'Modules in this pathway', blocksF: 'Learning blocks', access: 'Unlimited Access', cert: 'Certificate of Completion', yes: 'Yes' },
+    ar: { overview: 'وصف المسار', outcomes: 'مخرجات التعلّم', outLead: 'في نهاية هذا المسار، سيكون المتعلمون قادرين على:', ska: 'المهارات والمعارف والاتجاهات', skills: 'المهارات', knowledge: 'المعارف', attitude: 'الاتجاهات', audience: 'الفئة المستهدفة ومجالات الممارسة', aud2: 'الفئة المستهدفة', fields: 'يدعم المسار التطبيق في المجالات التالية', plan: 'الخطة الدراسية التفصيلية', planNote: 'تعرض الخطة تسلسل المساقات والكتل.', enroll: 'سجّل الآن', inPath: 'الوحدات في هذا المسار', blocksF: 'كتل التعلّم', cert: 'شهادة إتمام', yes: 'نعم' },
+    en: { overview: 'Pathway Description', outcomes: 'Pathway Learning Outcomes', outLead: 'By the end of this pathway, learners will be able to:', ska: 'Skills, Knowledge and Attitude', skills: 'Skills', knowledge: 'Knowledge', attitude: 'Attitude', audience: 'Target Audience and Field of Practice', aud2: 'Target audience', fields: 'The pathway supports application in the following fields', plan: 'Pathway Detailed Study Plan', planNote: 'The study plan presents the course and block sequence.', enroll: 'Enroll Now', inPath: 'Modules in this pathway', blocksF: 'Learning blocks', cert: 'Certificate of Completion', yes: 'Yes' },
   }[LANG];
   const $ = id => document.getElementById(id);
   const P = findPathway(new URLSearchParams(location.search).get('p'));
@@ -217,7 +205,7 @@
   $('pStats').innerHTML = `<span><i data-lucide="layers"></i> ${P.modules.length} ${t(UI.modules)}</span><span><i data-lucide="blocks"></i> ${blockCount(P)} ${t(UI.blocks)}</span>`;
   $('pPrice').innerHTML = `${t(UI.free)} <small>${t(UI.freeFor)}</small>`;
   $('pEnroll').textContent = L.enroll; $('pEnroll').href = `course.html?p=${P.id}&m=0`;
-  $('pFacts').innerHTML = [['layers', L.inPath, P.modules.length], ['blocks', L.blocksF, blockCount(P)], ['infinity', L.access, L.yes], ['award', L.cert, L.yes]]
+  $('pFacts').innerHTML = [['layers', L.inPath, P.modules.length], ['blocks', L.blocksF, blockCount(P)], ['award', L.cert, L.yes]]
     .map(([i, k, v]) => `<li><span><i data-lucide="${i}"></i> ${k}</span><b>${v}</b></li>`).join('');
   $('hOverview').textContent = L.overview;
   $('pDesc').innerHTML = t(P.description).map(p => `<p>${p}</p>`).join('');
@@ -234,8 +222,8 @@
   $('hPlan').textContent = L.plan; $('pPlanNote').textContent = L.planNote;
   $('acc').innerHTML = P.modules.map((m, i) => `
     <div class="acc-item ${i === 0 ? 'open' : ''}">
-      <button><span class="n">${LANG === 'ar' ? 'و' : 'M'}${(i + 1).toLocaleString(LANG === 'ar' ? 'ar-EG' : 'en')}</span><div style="flex:1"><h3>${t(m.title)}</h3><span class="meta">${t(UI.module)} ${i + 1} · ${m.blocks.en.length} ${t(UI.blocksShort)}</span></div><i data-lucide="chevron-down" class="chev"></i></button>
-      <div class="acc-body"><ol class="blocks">${t(m.blocks).map((b, j) => `<li><div class="bt">${b}${m.subs ? `<small>${t(m.subs)[j]}</small>` : ''}</div><span class="lca">${m.acts ? `<span>${m.acts[j][0]} ${t(UI.learn)}</span><span>${m.acts[j][1]} ${t(UI.collaborate)}</span><span>${m.acts[j][2]} ${t(UI.apply)}</span>` : `<span>${t(UI.learn)}</span><span>${t(UI.collaborate)}</span><span>${t(UI.apply)}</span>`}</span></li>`).join('')}</ol></div>
+      <button><span class="n">${i + 1}</span><div style="flex:1"><h3>${t(m.title)}</h3><span class="meta">${t(UI.module)} ${i + 1} · ${m.blocks.en.length} ${t(UI.blocksShort)}</span></div><i data-lucide="chevron-down" class="chev"></i></button>
+      <div class="acc-body"><ol class="blocks">${t(m.blocks).map((b, j) => `<li><div class="bt">${b}${m.subs ? `<small>${t(m.subs)[j]}</small>` : ''}</div></li>`).join('')}</ol></div>
     </div>`).join('');
   document.querySelectorAll('.acc-item > button').forEach(b => b.onclick = () => b.parentElement.classList.toggle('open'));
   lucide.createIcons();

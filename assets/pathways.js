@@ -6,8 +6,8 @@ const LANG = document.documentElement.lang === 'en' ? 'en' : 'ar';
 const t = v => (v && typeof v === 'object' && !Array.isArray(v) && ('ar' in v || 'en' in v)) ? v[LANG] : v;
 
 const UI = {
-  modules: { ar: 'وحدات', en: 'modules' },
-  module: { ar: 'الوحدة', en: 'Module' },
+  modules: { ar: 'مساقات', en: 'modules' },
+  module: { ar: 'المساق', en: 'Module' },
   blocks: { ar: 'كتلة تعلّم', en: 'learning blocks' },
   blocksShort: { ar: 'كتل', en: 'blocks' },
   block: { ar: 'الكتلة', en: 'Block' },
@@ -3279,7 +3279,7 @@ const PHASES = { L: { ar: 'تعلّم', en: 'Learn' }, C: { ar: 'تعاون', en
 
 // introduction section shared by every module
 const introActivities = () => [
-  { k: 'G', type: 'File', v: '', t: { ar: 'دليل المتعلّم ومخطط الوحدة', en: 'Learner guide and module outline' } },
+  { k: 'G', type: 'File', v: '', t: { ar: 'دليل المتعلّم ومخطط المساق', en: 'Learner guide and module outline' } },
   { k: 'G', type: 'Discussion', v: '', t: { ar: 'الإعلانات', en: 'Announcements' } },
   { k: 'G', type: 'Quiz', v: '', t: { ar: 'التقييم القبلي', en: 'Pre-assessment' } },
 ];

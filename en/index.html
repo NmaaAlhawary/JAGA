@@ -9,9 +9,9 @@
 <title>Home | JAGA e-Training Platform</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Kufi+Arabic:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/jaga.css">
+<link rel="stylesheet" href="../assets/jaga.css?v=20261130c">
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-<script src="../assets/pathways.js"></script>
+<script src="../assets/pathways.js?v=20261130"></script>
 <!--PAGE_STYLE:index--><style>
   /* 1. hero */
   .hero { position: relative; padding: 0; overflow: hidden;
@@ -56,8 +56,8 @@
   /* big faint logo-mark outline behind the areas section */
   .areas-sec { position: relative; overflow: hidden; }
   .areas-sec > .container { position: relative; z-index: 1; }
-  .areas-sec::before { content: ""; position: absolute; inset-inline-end: -260px; top: -40px; width: 820px; height: 820px; background: url(../assets/jaga-mark.png) center/contain no-repeat; opacity: .07; transform: rotate(-12deg); pointer-events: none; }
-  .areas-sec::after { content: ""; position: absolute; inset-inline-start: -300px; bottom: -340px; width: 640px; height: 640px; background: url(../assets/jaga-mark.png) center/contain no-repeat; opacity: .05; transform: rotate(18deg); pointer-events: none; }
+  .areas-sec::before { content: ""; position: absolute; inset-inline-end: 10px; top: 30px; width: 380px; height: 380px; background: url(../assets/jaga-mark.png) center/contain no-repeat; opacity: .09; transform: rotate(-12deg); pointer-events: none; }
+  .areas-sec::after { content: ""; position: absolute; inset-inline-start: 10px; bottom: 30px; width: 300px; height: 300px; background: url(../assets/jaga-mark.png) center/contain no-repeat; opacity: .05; transform: rotate(18deg); pointer-events: none; }
   .area .ic { width: 72px; height: 72px; border-radius: 20px; background: #fff; color: var(--maroon); display: grid; place-items: center; margin: -36px 28px 0; position: relative; z-index: 1; box-shadow: 0 12px 28px rgba(58,0,0,.16); }
   .area .ic [data-lucide] { width: 32px; height: 32px; stroke-width: 1.5; }
   .area .in { padding: 18px 28px 26px; display: flex; flex-direction: column; flex: 1; }
@@ -68,6 +68,10 @@
   .area .nums b { display: block; font-family: var(--font-head); font-size: 24px; line-height: 1.2; color: var(--maroon); }
   .area .nums span { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; color: var(--ink-2); }
   .area .nums [data-lucide] { width: 13px; height: 13px; color: var(--maroon); }
+  .area .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .area .chips span { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 99px; background: var(--rose); color: var(--maroon); font-weight: 700; font-size: 13.5px; }
+  .area .chips span [data-lucide] { width: 15px; height: 15px; }
+  .area .chips span.alt { background: #e6f4ec; color: var(--green); }
   .area .more { margin-top: 22px; padding-top: 18px; border-top: 1px dashed var(--line); }
 
   /* 4. pathways slider */
@@ -110,7 +114,7 @@
   .why h2 { color: #fff; }
   .why .section-head p { color: #e8c4c4; }
   .why .title-rule { background: var(--gold); }
-  .why-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+  .why-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
   .why-item { position: relative; border-radius: 22px; padding: 34px 22px 30px; text-align: center; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(6px); transition: .3s ease; }
   .why-item:hover { background: #fff; transform: translateY(-8px); box-shadow: 0 24px 50px rgba(0,0,0,.25); }
   .why-item .num { position: absolute; top: 14px; inset-inline-end: 18px; font-family: var(--font-head); font-weight: 800; font-size: 13px; color: rgba(255,255,255,.35); }
@@ -125,6 +129,15 @@
   .partners { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
   .partner { height: 110px; border-radius: 16px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; color: var(--ink-3); font-weight: 700; font-size: 13px; filter: grayscale(1); transition: .2s; }
   .partner:hover { filter: none; border-color: var(--rose-200); color: var(--maroon); }
+  .partners-sec { padding: 90px 0; background: #faf7f6; text-align: center; }
+  .partners-sec h2 { font-size: 38px; line-height: 1.3; font-weight: 700; }
+  .partners-sec p.sub { color: var(--ink-2); margin: 8px 0 34px; }
+  .partners-sec .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .logo-card { height: 130px; border-radius: 16px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; padding: 18px 26px; transition: .3s; }
+  .logo-card img { max-height: 90px; max-width: 100%; }
+  .logo-card:hover { box-shadow: 0 16px 36px rgba(58,0,0,.12); transform: translateY(-4px); border-color: var(--rose-200); }
+  .logo-card.soon { border: 1.5px dashed var(--rose-200); background: transparent; color: var(--ink-3); font-weight: 700; font-size: 14px; }
+  @media (max-width: 860px) { .partners-sec .row { grid-template-columns: 1fr 1fr; } .partners-sec { padding: 60px 0; } }
 
   /* 9. register band */
   .join { background: linear-gradient(120deg, var(--maroon) 0%, var(--maroon-900) 100%); border-radius: 32px; padding: 56px 64px; color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 32px; position: relative; overflow: hidden; }
@@ -136,7 +149,7 @@
     .hero .container { grid-template-columns: 1fr; gap: 40px; }
     .stats .box { grid-template-columns: 1fr 1fr; }
     .slider { grid-auto-columns: calc((100% - 24px) / 2); }
-    .why-list { grid-template-columns: repeat(3, 1fr); }
+    .why-list { grid-template-columns: repeat(2, 1fr); }
     .grid.g4.trainers { grid-template-columns: repeat(2, 1fr); }
     .partners { grid-template-columns: repeat(3, 1fr); }
   }
@@ -178,7 +191,7 @@
     <div>
       <span class="kicker">e-Training Platform</span>
       <h1><span>Upgrade your skills through</span><b>Integrated Training Pathways</b><span>designed for public sector professionals</span></h1>
-      <a href="#" class="btn btn-primary btn-lg">Join now! <i data-lucide="arrow-right"></i></a>
+      <a href="#" class="btn btn-primary btn-lg">Join now!</a>
     </div>
     <div class="hero-visual"><div class="frame"><img src="../assets/hero-visual.jpg" alt="e-Training Platform"></div></div>
   </div>
@@ -191,7 +204,7 @@
       <div class="stat"><div class="ic"><i data-lucide="route"></i></div><div><b>3</b><span>Training Pathways</span></div></div>
       <div class="stat"><div class="ic"><i data-lucide="layers"></i></div><div><b>15</b><span>Training Modules</span></div></div>
       <div class="stat"><div class="ic"><i data-lucide="blocks"></i></div><div><b>86</b><span>Learning Blocks</span></div></div>
-      <div class="stat"><div class="ic"><i data-lucide="users"></i></div><div><b>7</b><span>Certified Trainers</span></div></div>
+      <div class="stat"><div class="ic"><i data-lucide="users"></i></div><div><b>7</b><span>Number of Teachers</span></div></div>
     </div>
   </div>
 </section>
@@ -200,7 +213,7 @@
 <section class="areas-sec">
   <div class="container">
     <div class="section-head center">
-      <h2>Areas of Practice</h2>
+      <h2>Training Pathways</h2>
       <p>Choose from 3 AI training pathways for the public sector, with 15 modules and 86 learning blocks. We are working on adding more programs soon.</p>
       <div class="title-rule"></div>
     </div>
@@ -210,7 +223,7 @@
         <div class="ic"><i data-lucide="landmark"></i></div>
         <div class="in">
           <h3>AI Leadership</h3>
-          <div class="nums"><div><b>1</b><span><i data-lucide="route"></i>Pathway</span></div><div><b>4</b><span><i data-lucide="layers"></i>Modules</span></div><div><b>20</b><span><i data-lucide="blocks"></i>Blocks</span></div></div>
+          <div class="chips"><span><i data-lucide="layers"></i>4 Courses</span><span class="alt"><i data-lucide="blocks"></i>20 Blocks</span></div>
           <span class="link-arrow more">See Pathway <i data-lucide="arrow-right"></i></span>
         </div>
       </a>
@@ -219,7 +232,7 @@
         <div class="ic"><i data-lucide="briefcase"></i></div>
         <div class="in">
           <h3>AI for Government Development Professions</h3>
-          <div class="nums"><div><b>1</b><span><i data-lucide="route"></i>Pathway</span></div><div><b>5</b><span><i data-lucide="layers"></i>Modules</span></div><div><b>30</b><span><i data-lucide="blocks"></i>Blocks</span></div></div>
+          <div class="chips"><span><i data-lucide="layers"></i>5 Courses</span><span class="alt"><i data-lucide="blocks"></i>30 Blocks</span></div>
           <span class="link-arrow more">See Pathway <i data-lucide="arrow-right"></i></span>
         </div>
       </a>
@@ -228,7 +241,7 @@
         <div class="ic"><i data-lucide="cpu"></i></div>
         <div class="in">
           <h3>AI and Digital Professional Practice</h3>
-          <div class="nums"><div><b>1</b><span><i data-lucide="route"></i>Pathway</span></div><div><b>6</b><span><i data-lucide="layers"></i>Modules</span></div><div><b>36</b><span><i data-lucide="blocks"></i>Blocks</span></div></div>
+          <div class="chips"><span><i data-lucide="layers"></i>6 Courses</span><span class="alt"><i data-lucide="blocks"></i>36 Blocks</span></div>
           <span class="link-arrow more">See Pathway <i data-lucide="arrow-right"></i></span>
         </div>
       </a>
@@ -236,26 +249,11 @@
   </div>
 </section>
 
-<!-- 4. PATHWAYS -->
-<section class="bg-cream">
-  <div class="container">
-    <div class="section-head">
-      <h2>3 Training Pathways to Explore</h2>
-      <div class="slider-nav">
-        <button class="icon-btn" onclick="slide(-1)" aria-label="Previous"><i data-lucide="chevron-left"></i></button>
-        <button class="icon-btn" onclick="slide(1)" aria-label="Next"><i data-lucide="chevron-right"></i></button>
-        <a href="pathways.html" class="btn btn-primary btn-sm">Explore Pathways</a>
-      </div>
-    </div>
-    <div class="slider" id="pathways"></div>
-  </div>
-</section>
-
 <!-- 5. FEATURED COURSES -->
 <section>
   <div class="container">
     <div class="section-head">
-      <h2>Featured Modules</h2>
+      <h2>Learning Courses</h2>
       <div class="tabs" id="tabs"></div>
     </div>
     <div class="grid g4" id="featured"></div>
@@ -269,24 +267,22 @@
     <div class="section-head center"><h2>Why Learn with JAGA?</h2><p>A training experience designed around your time and your work in the public sector.</p><div class="title-rule"></div></div>
     <div class="why-list">
       <div class="why-item"><span class="num">01</span><div class="ic"><i data-lucide="presentation"></i></div><h4>Learn with Experts</h4><p>Certified trainers with hands-on government experience.</p></div>
-      <div class="why-item"><span class="num">02</span><div class="ic"><i data-lucide="infinity"></i></div><h4>Unlimited Access</h4><p>Return to the content any time during the pathway.</p></div>
-      <div class="why-item"><span class="num">03</span><div class="ic"><i data-lucide="smartphone"></i></div><h4>Learn Anywhere</h4><p>In the browser or on the mobile app.</p></div>
-      <div class="why-item"><span class="num">04</span><div class="ic"><i data-lucide="film"></i></div><h4>High Quality Content</h4><p>Interactive videos, case studies and applied activities.</p></div>
-      <div class="why-item"><span class="num">05</span><div class="ic"><i data-lucide="award"></i></div><h4>Get Certified</h4><p>An accredited certificate that counts toward your development.</p></div>
+      <div class="why-item"><span class="num">02</span><div class="ic"><i data-lucide="smartphone"></i></div><h4>Learn Anywhere</h4><p>In the browser or on the mobile app.</p></div>
+      <div class="why-item"><span class="num">03</span><div class="ic"><i data-lucide="film"></i></div><h4>High Quality Content</h4><p>Interactive videos, case studies and applied activities.</p></div>
+      <div class="why-item"><span class="num">04</span><div class="ic"><i data-lucide="award"></i></div><h4>Get Certified</h4><p>An accredited certificate that counts toward your development.</p></div>
     </div>
     <div style="text-align:center;margin-top:44px"><a href="#" class="btn btn-white btn-lg">Join Now <i data-lucide="arrow-right"></i></a></div>
   </div>
 </section>
 
-<!-- 7. INSTRUCTORS -->
-<section>
+<!-- 8. PARTNERS -->
+<section class="partners-sec">
   <div class="container">
-    <div class="section-head"><h2>Meet Your Trainers...</h2><a href="#" class="btn btn-ghost">See More <i data-lucide="arrow-right"></i></a></div>
-    <div class="grid g4 trainers">
-      <div class="trainer"><img src="../assets/trainers/tarek-tutunji.png" alt="Prof. Tarek Tutunji"><div class="info"><span class="tag">Engineering</span><h4>Prof. Tarek Tutunji</h4><p>Dean, School of Engineering Technology at HTU</p></div><span class="bar"></span></div>
-      <div class="trainer"><img src="../assets/trainers/sameer-arabasi.png" alt="Dr. Sameer Arabasi"><div class="info"><span class="tag">Research</span><h4>Dr. Sameer Arabasi</h4><p>Ph.D. Associate Professor at HTU</p></div><span class="bar"></span></div>
-      <div class="trainer"><img src="../assets/trainers/moussa-habib.png" alt="Prof. Moussa Habib"><div class="info"><span class="tag">Electrical Engineering</span><h4>Prof. Moussa Habib</h4><p>Assistant to the President for Academic Affairs, Associate Professor of Electrical Engineering at HTU</p></div><span class="bar"></span></div>
-      <div class="trainer"><img src="../assets/trainers/firas-kafiah.png" alt="Dr. Firas Kafiah"><div class="info"><span class="tag">Manufacturing</span><h4>Dr. Firas Kafiah</h4><p>PhD in Mechanical Engineering (Applied materials &amp; manufacturing)</p></div><span class="bar"></span></div>
+    <h2>Meet Our Partners...</h2>
+    <p class="sub">We work with leading institutions to deliver quality training for public-sector professionals.</p>
+    <div class="row">
+      <a class="logo-card" href="https://htu.edu.jo" target="_blank" rel="noopener"><img src="../assets/partners-htu.svg" alt="Al Hussein Technical University"></a>
+      <div class="logo-card soon">Partner coming soon</div><div class="logo-card soon">Partner coming soon</div><div class="logo-card soon">Partner coming soon</div>
     </div>
   </div>
 </section>
@@ -294,7 +290,8 @@
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
-      <div><img src="../assets/jaga-logo-white.png" alt="Jordan Academy for Government Administration" style="height:92px;margin-bottom:16px"><ul><li><a href="#">About Us</a></li><li><a href="pathways.html">Pathways</a></li><li><a href="courses.html">Courses</a></li></ul></div>
+      <div class="f-brand"><img src="../assets/jaga-logo-white.png" alt="Jordan Academy for Government Administration"></div>
+      <div><h4>The Academy</h4><ul><li><a href="#">About Us</a></li><li><a href="pathways.html">Pathways</a></li><li><a href="courses.html">Courses</a></li></ul></div>
       <div><h4>Stay Updated</h4><ul><li><a href="#">News</a></li><li><a href="#">Help Center</a></li><li><a href="#">Contact Us</a></li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="#">Terms of Service</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Data Retention Summary</a></li></ul></div>
       <div><h4>Social Media</h4><div class="socials"><a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a><a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a><a href="#" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a></div></div>
@@ -307,14 +304,6 @@
 
 <script>
   const ARROW = 'arrow-right';
-  // 4. pathways — compact cards; clicking opens the pathway details page
-  document.getElementById('pathways').innerHTML = PATHWAYS.map(p => `
-    <a class="card" href="pathway.html?p=${p.id}">
-      <div class="thumb ${p.thumb} tx"><i data-lucide="${p.icon}" class="glyph"></i></div>
-      <div class="card-body"><span class="cat">${t(p.field)}</span><h3>${t(p.title)}</h3>
-        <div class="card-foot"><span class="link-arrow">${t(UI.seePathway)} <i data-lucide="${ARROW}"></i></span><span class="price">${t(UI.free)}</span></div></div>
-    </a>`).join('');
-  function slide(dir) { const el = document.getElementById('pathways'); el.scrollBy({ left: dir * el.clientWidth / 2, behavior: 'smooth' }); }
 
   // 5. featured modules, filterable by pathway
   const mods = PATHWAYS.flatMap(p => p.modules.map((m, i) => ({ p, m, i })));

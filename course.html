@@ -9,9 +9,9 @@
 <title>القيادة الاستراتيجية والتخطيط · منصة التدريب الإلكتروني | JAGA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Kufi+Arabic:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/jaga.css">
+<link rel="stylesheet" href="assets/jaga.css?v=20261130c">
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-<script src="assets/pathways.js"></script>
+<script src="assets/pathways.js?v=20261130"></script>
 <style>
   body { background: #fff; font-size: 17px; }
   .wide { max-width: 1640px; margin-inline: auto; padding-inline: 40px; }
@@ -158,7 +158,7 @@
 <div class="wide">
   <!-- page header -->
   <div class="page-head">
-    <div class="kicker">قيادة الذكاء الاصطناعي · الوحدة 1</div>
+    <div class="kicker">قيادة الذكاء الاصطناعي · المساق 1</div>
     <h1>أساسيات استراتيجية الذكاء الاصطناعي واستشراف المستقبل</h1>
   </div>
   <a href="#" class="edit-btn"><i data-lucide="pencil"></i> تفعيل وضع التحرير</a>
@@ -173,7 +173,7 @@
     <section class="panel" style="padding-bottom:48px">
       <div class="panel-h">
         <h2>محتوى المساق</h2>
-        <div class="info"><span>تاريخ بدء الوحدة: <b>01/10/26</b></span><span>المسار: <b>قيادة الذكاء الاصطناعي</b></span></div>
+        <div class="info"><span>تاريخ بدء المساق: <b>01/10/26</b></span><span>المسار: <b>قيادة الذكاء الاصطناعي</b></span></div>
       </div>
       <div class="overall"><span>التقدّم الكلي %</span><span class="circ"><b>42</b></span><button class="more" aria-label="المزيد"><i data-lucide="more-horizontal"></i></button></div>
 
@@ -204,7 +204,8 @@
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
-      <div><img src="assets/jaga-logo-white.png" alt="الأكاديمية الأردنية للإدارة الحكومية" style="height:92px;margin-bottom:16px"><ul><li class="contact-li"><i data-lucide="map-pin"></i> عمّان، شارع الصحافة، مبنى رقم 15</li><li class="contact-li"><i data-lucide="phone"></i> 065664111</li><li class="contact-li"><i data-lucide="mail"></i> info@jaga.jo</li></ul></div>
+      <div class="f-brand"><img src="assets/jaga-logo-white.png" alt="الأكاديمية الأردنية للإدارة الحكومية"></div>
+      <div><h4>الأكاديمية</h4><ul><li class="contact-li"><i data-lucide="map-pin"></i> عمّان، شارع الصحافة، مبنى رقم 15</li><li class="contact-li"><i data-lucide="phone"></i> 065664111</li><li class="contact-li"><i data-lucide="mail"></i> info@jaga.jo</li></ul></div>
       <div><h4>عن الأكاديمية</h4><ul><li><a href="#">من نحن</a></li><li><a href="#">الأخبار</a></li><li><a href="#">تواصل معنا</a></li></ul></div>
       <div><h4>روابط سريعة</h4><ul><li><a href="pathways.html">المسارات</a></li><li><a href="courses.html">المساقات</a></li><li><a href="#">احصل على تطبيق الجوّال</a></li></ul></div>
       <div><h4>وسائل التواصل الاجتماعي</h4><div class="socials"><a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a><a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a><a href="#" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a></div></div>
@@ -218,8 +219,8 @@
 
 <script>
   // AI Leadership · Module 1 — tiles = introduction + the module's learning blocks (assets/pathways.js)
-  const T = {ok:'مكتمل', now:'قيد التعلّم', lock:'مقفل', of:'من', acts:'أنشطة', todo:'لم يبدأ', intro:'مقدمة', introA:'التعريف', introB:'بالوحدة', general:'عام'};
-  const A = {learn:['فيديو ومادة قراءة','تعلّم · 20 دقيقة'], collab:['نقاش جماعي وتبادل الخبرات','تعاون · منتدى'], apply:['نشاط تطبيقي على حالة من بيئة العمل','طبّق · واجب'], guide:['دليل المتعلّم ومخطط الوحدة','ملف · PDF'], ann:['الإعلانات','منتدى'], pre:['التقييم القبلي','اختبار']};
+  const T = {ok:'مكتمل', now:'قيد التعلّم', lock:'مقفل', of:'من', acts:'أنشطة', todo:'لم يبدأ', intro:'مقدمة', introA:'التعريف', introB:'بالمساق', general:'عام'};
+  const A = {learn:['فيديو ومادة قراءة','تعلّم · 20 دقيقة'], collab:['نقاش جماعي وتبادل الخبرات','تعاون · منتدى'], apply:['نشاط تطبيقي على حالة من بيئة العمل','طبّق · واجب'], guide:['دليل المتعلّم ومخطط المساق','ملف · PDF'], ann:['الإعلانات','منتدى'], pre:['التقييم القبلي','اختبار']};
   const Q = new URLSearchParams(location.search);
   const PW = findPathway(Q.get('p') || 'ai-digital-practice');
   const MI = Math.min(+(Q.get('m') || 0), PW.modules.length - 1);
