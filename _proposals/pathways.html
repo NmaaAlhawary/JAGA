@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اقتراحات صفحة المسارات | JAGA</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Kufi+Arabic:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jaga.css">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="../assets/pathways.js"></script>
+<style>
+  body { background: #fff; }
+  .pz-top { background: var(--ink); color: #fff; padding: 20px 0; position: sticky; top: 0; z-index: 50; }
+  .pz-top .container { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .pz-top h1 { color: #fff; font-size: 20px; }
+  .pz-top nav { display: flex; gap: 6px; }
+  .pz-top nav a { color: #ddd; font-size: 13.5px; font-weight: 700; padding: 6px 14px; border-radius: 99px; background: rgba(255,255,255,.08); }
+  .pz-top nav a:hover { background: var(--maroon); color: #fff; }
+  .pz-band { background: #2b2b2b; color: #fff; padding: 16px 0; border-top: 6px solid #f1ecea; }
+  .pz-band .container { display: flex; align-items: center; gap: 14px; }
+  .pz-band b { background: var(--maroon); border-radius: 8px; padding: 2px 14px; font-family: var(--font-head); }
+  .pz-band span { color: #ccc; font-size: 14px; }
+  .pz-band strong { font-family: var(--font-head); font-size: 17px; }
+  .shell { padding-bottom: 90px; }
+  .kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: var(--maroon); margin-bottom: 12px; }
+  .kicker::before { content: ""; width: 28px; height: 2px; background: var(--maroon); }
+
+  /* ================= A: editorial rows ================= */
+  .A-hero { padding: 70px 0 40px; text-align: center; background: linear-gradient(180deg, var(--cream), #fff); }
+  .A-hero h2 { font-size: 46px; line-height: 1.3; }
+  .A-hero p { color: var(--ink-2); max-width: 720px; margin: 12px auto 0; font-size: 17px; }
+  .A-stats { display: inline-flex; gap: 0; margin-top: 30px; background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 8px; box-shadow: 0 12px 30px rgba(58,0,0,.08); }
+  .A-stats div { padding: 6px 26px; display: flex; align-items: center; gap: 10px; border-inline-start: 1px solid var(--line); }
+  .A-stats div:first-child { border: 0; }
+  .A-stats b { font-family: var(--font-head); font-size: 24px; color: var(--maroon); }
+  .A-stats span { color: var(--ink-2); font-size: 14px; }
+  .A-list { display: grid; gap: 28px; margin-top: 40px; }
+  .A-row { display: grid; grid-template-columns: 300px 1fr; border-radius: 26px; overflow: hidden; border: 1px solid var(--line); background: #fff; transition: .3s; }
+  .A-row:hover { box-shadow: 0 28px 60px rgba(58,0,0,.12); transform: translateY(-4px); }
+  .A-side { position: relative; color: #fff; padding: 34px 30px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+  .A-side::after { content: ""; position: absolute; inset-inline-end: -70px; bottom: -70px; width: 260px; height: 260px; background: url(../assets/jaga-mark-white.png) center/contain no-repeat; opacity: .14; }
+  .A-side .no { font-family: var(--font-head); font-size: 64px; font-weight: 800; line-height: 1; opacity: .9; }
+  .A-side .ico { width: 64px; height: 64px; border-radius: 18px; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3); display: grid; place-items: center; }
+  .A-side .ico [data-lucide] { width: 32px; height: 32px; stroke-width: 1.5; }
+  .A-side .field { font-size: 13px; font-weight: 700; color: rgba(255,255,255,.85); position: relative; z-index: 1; }
+  .A-body { padding: 32px 36px; display: flex; flex-direction: column; gap: 14px; }
+  .A-body h3 { font-size: 26px; line-height: 1.35; }
+  .A-body p { color: var(--ink-2); }
+  .A-mods { display: flex; flex-wrap: wrap; gap: 8px; }
+  .A-mods span { display: inline-flex; align-items: center; gap: 8px; background: var(--cream); border-radius: 12px; padding: 6px 12px; font-size: 13.5px; font-weight: 600; }
+  .A-mods span i { font-style: normal; width: 22px; height: 22px; border-radius: 7px; background: #fff; color: var(--maroon); display: grid; place-items: center; font-weight: 800; font-size: 12px; }
+  .A-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px dashed var(--line); }
+  .A-foot .facts { display: flex; gap: 18px; color: var(--ink-2); font-size: 14px; }
+  .A-foot .facts span { display: inline-flex; align-items: center; gap: 6px; }
+  .A-foot .facts [data-lucide] { width: 16px; height: 16px; color: var(--maroon); }
+  .free { font-family: var(--font-head); font-weight: 800; font-size: 14px; color: var(--green); background: #e3f5ec; padding: 4px 14px; border-radius: 99px; }
+
+  /* ================= B: split explorer ================= */
+  .B-hero { padding: 60px 0 36px; background: linear-gradient(135deg, var(--maroon-900), var(--maroon)); color: #fff; position: relative; overflow: hidden; }
+  .B-hero::after { content: ""; position: absolute; inset-inline-start: -60px; top: -80px; width: 380px; height: 380px; background: url(../assets/jaga-mark-white.png) center/contain no-repeat; opacity: .07; }
+  .B-hero .container { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: end; gap: 40px; }
+  .B-hero .kicker { color: var(--gold); } .B-hero .kicker::before { background: var(--gold); }
+  .B-hero h2 { color: #fff; font-size: 44px; line-height: 1.3; }
+  .B-hero p { color: #f0d0d0; max-width: 620px; margin-top: 10px; }
+  .B-hero .nums { display: flex; gap: 34px; }
+  .B-hero .nums b { display: block; font-family: var(--font-head); font-size: 40px; line-height: 1; }
+  .B-hero .nums span { color: #f0d0d0; font-size: 14px; }
+  .B-wrap { display: grid; grid-template-columns: 360px 1fr; gap: 28px; margin-top: -0px; padding-top: 40px; }
+  .B-tabs { display: grid; gap: 12px; align-content: start; }
+  .B-tab { text-align: start; display: flex; gap: 14px; align-items: center; padding: 18px; border-radius: 18px; border: 1px solid var(--line); background: #fff; cursor: pointer; font: inherit; transition: .25s; }
+  .B-tab:hover { border-color: var(--rose-200); }
+  .B-tab.on { border-color: transparent; box-shadow: 0 18px 40px rgba(58,0,0,.14); background: #fff; outline: 2px solid var(--maroon); }
+  .B-tab .ico { width: 52px; height: 52px; border-radius: 15px; color: #fff; display: grid; place-items: center; flex-shrink: 0; }
+  .B-tab h4 { font-size: 15.5px; line-height: 1.45; }
+  .B-tab small { color: var(--ink-3); font-size: 12.5px; }
+  .B-panel { border-radius: 26px; border: 1px solid var(--line); background: #fff; overflow: hidden; }
+  .B-panel .head { padding: 34px 38px; color: #fff; position: relative; overflow: hidden; }
+  .B-panel .head::after { content: ""; position: absolute; inset-inline-start: -40px; bottom: -80px; width: 260px; height: 260px; background: url(../assets/jaga-mark-white.png) center/contain no-repeat; opacity: .14; }
+  .B-panel .head .field { font-size: 13px; font-weight: 700; background: rgba(0,0,0,.18); padding: 4px 12px; border-radius: 99px; }
+  .B-panel .head h3 { color: #fff; font-size: 30px; line-height: 1.35; margin: 14px 0 8px; }
+  .B-panel .head p { color: rgba(255,255,255,.88); max-width: 640px; position: relative; z-index: 1; }
+  .B-panel .body { padding: 30px 38px 34px; display: grid; grid-template-columns: 1fr 260px; gap: 34px; }
+  .B-panel h5 { font-family: var(--font-head); font-size: 15px; color: var(--ink-3); margin-bottom: 14px; }
+  .B-tl { list-style: none; position: relative; display: grid; gap: 14px; }
+  .B-tl::before { content: ""; position: absolute; inset-inline-start: 15px; top: 8px; bottom: 8px; width: 2px; background: var(--rose); }
+  .B-tl li { display: flex; gap: 14px; align-items: center; position: relative; }
+  .B-tl li i { font-style: normal; width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 2px solid var(--maroon); color: var(--maroon); display: grid; place-items: center; font-weight: 800; font-size: 13px; flex-shrink: 0; z-index: 1; }
+  .B-tl li div { flex: 1; display: flex; justify-content: space-between; gap: 10px; background: var(--cream); border-radius: 12px; padding: 10px 14px; font-weight: 600; font-size: 14.5px; }
+  .B-tl li small { color: var(--ink-3); font-weight: 600; white-space: nowrap; }
+  .B-aside { display: grid; gap: 12px; align-content: start; }
+  .B-aside .fact { display: flex; gap: 12px; align-items: center; padding: 14px; border-radius: 14px; border: 1px solid var(--line); }
+  .B-aside .fact .i { width: 40px; height: 40px; border-radius: 12px; background: var(--rose); color: var(--maroon); display: grid; place-items: center; }
+  .B-aside .fact b { display: block; font-family: var(--font-head); font-size: 18px; line-height: 1.2; }
+  .B-aside .fact small { color: var(--ink-3); }
+  .B-aside .btn { justify-content: center; margin-top: 6px; }
+
+  /* ================= C: white cards + module preview ================= */
+  .C-hero { padding: 64px 0 0; }
+  .C-hero .container { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 40px; padding-bottom: 34px; border-bottom: 1px solid var(--line); }
+  .C-hero h2 { font-size: 46px; line-height: 1.3; }
+  .C-hero p { color: var(--ink-2); max-width: 640px; margin-top: 10px; }
+  .C-filter { display: flex; gap: 8px; }
+  .C-filter span { padding: 9px 18px; border-radius: 99px; border: 1px solid var(--line); font-weight: 700; font-size: 14px; color: var(--ink-2); }
+  .C-filter span.on { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+  .C-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 40px; }
+  .C-card { border-radius: 24px; border: 1px solid var(--line); background: #fff; overflow: hidden; display: flex; flex-direction: column; transition: .3s; }
+  .C-card:hover { transform: translateY(-6px); box-shadow: 0 28px 60px rgba(58,0,0,.14); border-color: transparent; }
+  .C-card .band { height: 150px; position: relative; overflow: hidden; display: flex; align-items: end; justify-content: space-between; padding: 18px 22px; }
+  .C-card .band::after { content: ""; position: absolute; inset-inline-end: -50px; top: -60px; width: 240px; height: 240px; background: url(../assets/jaga-mark-white.png) center/contain no-repeat; opacity: .15; }
+  .C-card .band .big { position: absolute; inset-inline-start: 22px; top: 18px; color: #fff; opacity: .95; }
+  .C-card .band .big [data-lucide] { width: 44px; height: 44px; stroke-width: 1.3; }
+  .C-card .band .field { position: relative; z-index: 1; color: #fff; font-size: 12.5px; font-weight: 700; background: rgba(0,0,0,.2); padding: 4px 12px; border-radius: 99px; }
+  .C-card .band .free { position: relative; z-index: 1; box-shadow: 0 6px 14px rgba(0,0,0,.15); }
+  .C-card .in { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .C-card h3 { font-size: 20px; line-height: 1.4; }
+  .C-card p { color: var(--ink-2); font-size: 14px; line-height: 1.75; }
+  .C-chips { display: flex; gap: 8px; }
+  .C-chips span { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; background: var(--rose); color: var(--maroon); font-weight: 700; font-size: 13px; }
+  .C-chips span.alt { background: #e6f4ec; color: var(--green); }
+  .C-chips [data-lucide] { width: 14px; height: 14px; }
+  .C-mods { background: var(--cream); border-radius: 14px; padding: 12px 14px; }
+  .C-mods h6 { font-family: var(--font-head); font-size: 12.5px; color: var(--ink-3); margin-bottom: 6px; }
+  .C-mods ol { list-style: none; display: grid; gap: 6px; counter-reset: m; }
+  .C-mods li { counter-increment: m; display: flex; gap: 8px; font-size: 13.5px; font-weight: 600; line-height: 1.5; }
+  .C-mods li::before { content: counter(m); color: var(--maroon); font-weight: 800; min-width: 14px; }
+  .C-mods .more { color: var(--maroon); font-size: 12.5px; font-weight: 700; margin-top: 6px; }
+  .C-card .foot { margin-top: auto; padding-top: 14px; border-top: 1px dashed var(--line); }
+</style>
+</head>
+<body>
+
+<div class="pz-top"><div class="container">
+  <h1>اقتراحات تصميم – صفحة المسارات (سطح المكتب)</h1>
+  <nav><a href="#A">أ. صفوف تحريرية</a><a href="#B">ب. مستكشف المسارات</a><a href="#C">ج. بطاقات بيضاء</a></nav>
+</div></div>
+
+<!-- ============ A ============ -->
+<div class="pz-band" id="A"><div class="container"><b>أ</b><strong>صفوف عريضة</strong><span>— كل مسار في صف كامل مع رقم كبير وقائمة مساقاته، أسهل للقراءة والمقارنة.</span></div></div>
+<div class="shell">
+  <div class="A-hero"><div class="container">
+    <span class="kicker">منصة التدريب الإلكتروني</span>
+    <h2>المسارات التدريبية</h2>
+    <p>مسارات متكاملة في الذكاء الاصطناعي للقطاع العام، تتكوّن كل منها من مساقات وكتل تعلّم. نعمل على إضافة المزيد من المسارات قريباً.</p>
+    <div class="A-stats" id="A-stats"></div>
+  </div></div>
+  <div class="container"><div class="A-list" id="A-list"></div></div>
+</div>
+
+<!-- ============ B ============ -->
+<div class="pz-band" id="B"><div class="container"><b>ب</b><strong>مستكشف المسارات</strong><span>— قائمة جانبية + لوحة تفاصيل تتغير عند الضغط (جرّبها). يعرض تسلسل المساقات مباشرة.</span></div></div>
+<div class="shell">
+  <div class="B-hero"><div class="container">
+    <div><span class="kicker">منصة التدريب الإلكتروني</span><h2>المسارات التدريبية</h2><p>اختر مساراً لاستعراض مساقاته وكتل التعلّم فيه.</p></div>
+    <div class="nums" id="B-nums"></div>
+  </div></div>
+  <div class="container"><div class="B-wrap"><div class="B-tabs" id="B-tabs"></div><div class="B-panel" id="B-panel"></div></div></div>
+</div>
+
+<!-- ============ C ============ -->
+<div class="pz-band" id="C"><div class="container"><b>ج</b><strong>بطاقات بيضاء مع معاينة المساقات</strong><span>— أهدأ من البطاقات الملوّنة الحالية، ويظهر محتوى كل مسار قبل الدخول.</span></div></div>
+<div class="shell">
+  <div class="C-hero"><div class="container">
+    <div><span class="kicker">منصة التدريب الإلكتروني</span><h2>المسارات التدريبية</h2><p>مسارات متكاملة في الذكاء الاصطناعي للقطاع العام. جميع المسارات مجانية للموظفين الحكوميين.</p></div>
+    <div class="C-filter"><span class="on">الكل</span><span>القيادات</span><span>التدريب</span></div>
+  </div></div>
+  <div class="container"><div class="C-grid" id="C-grid"></div></div>
+</div>
+
+<script>
+  const L = 'arrow-left';
+  const totalMods = PATHWAYS.reduce((n, p) => n + p.modules.length, 0);
+  const totalBlocks = PATHWAYS.reduce((n, p) => n + blockCount(p), 0);
+  const href = p => `../pathway.html?p=${p.id}`;
+
+  // A
+  document.getElementById('A-stats').innerHTML = [[PATHWAYS.length, 'مسارات'], [totalMods, 'مساقاً'], [totalBlocks, 'كتلة تعلّم']].map(([n, s]) => `<div><b>${n}</b><span>${s}</span></div>`).join('');
+  document.getElementById('A-list').innerHTML = PATHWAYS.map((p, i) => `
+    <a class="A-row" href="${href(p)}">
+      <div class="A-side ${p.thumb}"><div class="ico"><i data-lucide="${p.icon}"></i></div><div><div class="no">0${i + 1}</div><div class="field">${t(p.field)}</div></div></div>
+      <div class="A-body">
+        <h3>${t(p.title)}</h3>
+        <p>${t(p.summary)}</p>
+        <div class="A-mods">${p.modules.map((m, j) => `<span><i>${j + 1}</i>${moduleTitle(m)}</span>`).join('')}</div>
+        <div class="A-foot">
+          <div class="facts"><span><i data-lucide="layers"></i>${p.modules.length} مساقات</span><span><i data-lucide="blocks"></i>${blockCount(p)} كتلة</span><span><i data-lucide="award"></i>شهادة إتمام</span><span class="free">مجاني</span></div>
+          <span class="btn btn-primary btn-sm">عرض المسار <i data-lucide="${L}"></i></span>
+        </div>
+      </div>
+    </a>`).join('');
+
+  // B
+  document.getElementById('B-nums').innerHTML = [[PATHWAYS.length, 'مسارات'], [totalMods, 'مساقاً'], [totalBlocks, 'كتلة تعلّم']].map(([n, s]) => `<div><b>${n}</b><span>${s}</span></div>`).join('');
+  document.getElementById('B-tabs').innerHTML = PATHWAYS.map((p, i) => `
+    <button class="B-tab${i ? '' : ' on'}" data-i="${i}"><span class="ico ${p.thumb}"><i data-lucide="${p.icon}"></i></span><span><h4>${t(p.title)}</h4><small>${p.modules.length} مساقات · ${blockCount(p)} كتلة</small></span></button>`).join('');
+  function showB(i) {
+    const p = PATHWAYS[i];
+    document.getElementById('B-panel').innerHTML = `
+      <div class="head ${p.thumb}"><span class="field">${t(p.field)}</span><h3>${t(p.title)}</h3><p>${t(p.summary)}</p></div>
+      <div class="body">
+        <div><h5>تسلسل المساقات</h5><ol class="B-tl">${p.modules.map((m, j) => `<li><i>${j + 1}</i><div>${moduleTitle(m)}<small>${m.blocks.en.length} كتل</small></div></li>`).join('')}</ol></div>
+        <div class="B-aside">
+          <div class="fact"><span class="i"><i data-lucide="layers"></i></span><div><b>${p.modules.length}</b><small>مساقات</small></div></div>
+          <div class="fact"><span class="i"><i data-lucide="blocks"></i></span><div><b>${blockCount(p)}</b><small>كتلة تعلّم</small></div></div>
+          <div class="fact"><span class="i"><i data-lucide="award"></i></span><div><b>شهادة إتمام</b><small>مجاني للموظفين الحكوميين</small></div></div>
+          <a class="btn btn-primary" href="${href(p)}">عرض المسار <i data-lucide="${L}"></i></a>
+        </div>
+      </div>`;
+    document.querySelectorAll('.B-tab').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+    lucide.createIcons();
+  }
+  document.querySelectorAll('.B-tab').forEach(b => b.onclick = () => showB(+b.dataset.i));
+
+  // C
+  document.getElementById('C-grid').innerHTML = PATHWAYS.map(p => `
+    <a class="C-card" href="${href(p)}">
+      <div class="band ${p.thumb}"><span class="big"><i data-lucide="${p.icon}"></i></span><span class="field">${t(p.field)}</span><span class="free">مجاني</span></div>
+      <div class="in">
+        <h3>${t(p.title)}</h3>
+        <p>${t(p.summary)}</p>
+        <div class="C-chips"><span><i data-lucide="layers"></i>${p.modules.length} مساقات</span><span class="alt"><i data-lucide="blocks"></i>${blockCount(p)} كتلة</span></div>
+        <div class="C-mods"><h6>يتضمن المسار</h6><ol>${p.modules.slice(0, 3).map(m => `<li>${moduleTitle(m)}</li>`).join('')}</ol>${p.modules.length > 3 ? `<div class="more">+ ${p.modules.length - 3} مساقات أخرى</div>` : ''}</div>
+        <div class="foot"><span class="link-arrow">عرض المسار <i data-lucide="${L}"></i></span></div>
+      </div>
+    </a>`).join('');
+
+  showB(0);
+</script>
+</body>
+</html>

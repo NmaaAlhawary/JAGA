@@ -9,9 +9,9 @@
 <title>Courses | JAGA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Kufi+Arabic:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/jaga.css">
+<link rel="stylesheet" href="../assets/jaga.css?v=20261130c">
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-<script src="../assets/pathways.js"></script>
+<script src="../assets/pathways.js?v=20261130"></script>
 <!--PAGE_STYLE:courses--><style>
   /* 1. title + intro */
   .c-hero { background: var(--cream); padding: 64px 0; position: relative; overflow: hidden; }
@@ -20,7 +20,10 @@
   .c-hero p { color: var(--ink-2); max-width: 640px; margin-top: 8px; font-size: 17px; }
 
   /* 2. count + search + filters */
-  .bar { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-bottom: 32px; }
+  .bar { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 14px; align-items: center; margin-bottom: 32px; }
+  .bar .search, .bar .select { min-width: 0; width: 100%; }
+  @media (max-width: 1000px) { .bar { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .bar { grid-template-columns: 1fr; } }
   .bar .count { font-weight: 700; color: var(--ink-2); margin-inline-end: auto; }
   .bar .count b { color: var(--maroon); font-family: var(--font-head); }
   .search { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px; min-width: 280px; color: var(--ink-3); }
@@ -75,7 +78,6 @@
 <section style="padding-top:48px">
   <div class="container">
     <div class="bar">
-      <div class="count"><b id="count">0</b> total courses available</div>
       <label class="search"><i data-lucide="search"></i><input id="q" placeholder="Search Courses"></label>
       <select class="select" id="fField"><option value="">Field of Practice</option></select>
       <select class="select" id="fPath"><option value="">Pathway</option></select>
@@ -88,7 +90,8 @@
 <!--FOOTER--><footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
-      <div><img src="../assets/jaga-logo-white.png" alt="Jordan Academy for Government Administration" style="height:92px;margin-bottom:16px"><ul><li><a href="#">About Us</a></li><li><a href="pathway.html">Pathways</a></li><li><a href="courses.html">Courses</a></li></ul></div>
+      <div class="f-brand"><img src="../assets/jaga-logo-white.png" alt="Jordan Academy for Government Administration"></div>
+      <div><h4>The Academy</h4><ul><li><a href="#">About Us</a></li><li><a href="pathway.html">Pathways</a></li><li><a href="courses.html">Courses</a></li></ul></div>
       <div><h4>Stay Updated</h4><ul><li><a href="#">News</a></li><li><a href="#">Help Center</a></li><li><a href="#">Contact Us</a></li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="#">Terms of Service</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Data Retention Summary</a></li></ul></div>
       <div><h4>Social Media</h4><div class="socials"><a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a><a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a><a href="#" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a></div></div>
@@ -112,7 +115,7 @@
   function render() {
     const q = document.getElementById('q').value.trim().toLowerCase(), f = fField.value, p = fPath.value, i = fInst.value;
     const list = courses.filter(c => (!q || c.title.toLowerCase().includes(q)) && (!f || c.field === f) && (!p || c.path === p) && (!i || c.trainer === i));
-    document.getElementById('count').textContent = list.length;
+    
     document.getElementById('grid').innerHTML = list.map(c => `
       <a class="card" href="course.html?p=${c.pid}&m=${c.num - 1}">
         <div class="thumb ${c.thumb} tx"><i data-lucide="${c.icon}" class="glyph"></i><span class="chip" style="background:#fff">${t(UI.module)} ${c.num}</span></div>
