@@ -9,16 +9,16 @@
 <title>Training Pathways | JAGA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Kufi+Arabic:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/jaga.css?v=20261130c">
+<link rel="stylesheet" href="../assets/jaga.css?v=20261130j">
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-<script src="../assets/pathways.js?v=20261130"></script>
+<script src="../assets/pathways.js?v=20261130e"></script>
 <!--PAGE_STYLE:pathways--><style>
   /* 1. title */
-  .pw-hero { background: linear-gradient(135deg, var(--maroon-900), var(--maroon)); color: #fff; padding: 60px 0 40px; position: relative; overflow: hidden; }
+  .pw-hero { background: linear-gradient(135deg, #3a0b19, #591226 55%, #591226); color: #fff; padding: 60px 0 40px; position: relative; overflow: hidden; }
   .pw-hero::before { content: ""; position: absolute; inset-inline-start: -60px; top: -80px; width: 380px; height: 380px; background: url(../assets/jaga-mark-white.png) center/contain no-repeat; opacity: .07; pointer-events: none; }
   .pw-hero .container { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: end; gap: 40px; }
-  .pw-hero .kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: var(--gold); margin-bottom: 12px; }
-  .pw-hero .kicker::before { content: ""; width: 28px; height: 2px; background: var(--gold); border-radius: 2px; }
+  .pw-hero .kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: #e6ac32; margin-bottom: 12px; }
+  .pw-hero .kicker::before { content: ""; width: 28px; height: 2px; background: #e6ac32; border-radius: 2px; }
   .pw-hero h1 { color: #fff; font-size: 44px; line-height: 1.3; }
   .pw-hero p { color: #f0d0d0; font-size: 16.5px; margin-top: 10px; max-width: 620px; }
   .pw-stats { display: flex; gap: 40px; }
@@ -28,8 +28,8 @@
 
   /* 2. pathway tiles */
   .pw-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 420px)); gap: 36px; justify-content: center; }
-  .pw-tile { position: relative; min-height: 0; border-radius: 24px; overflow: hidden; color: #fff; padding: 34px 34px 30px; display: flex; flex-direction: column; gap: 16px; transition: .35s ease; box-shadow: 0 16px 40px rgba(58,0,0,.16); isolation: isolate; }
-  .pw-tile:hover { transform: translateY(-8px); box-shadow: 0 34px 70px rgba(58,0,0,.28); }
+  .pw-tile { position: relative; min-height: 0; border-radius: 24px; overflow: hidden; color: #fff; padding: 34px 34px 30px; display: flex; flex-direction: column; gap: 16px; transition: .35s ease; box-shadow: 0 16px 40px rgba(89,18,38,.16); isolation: isolate; }
+  .pw-tile:hover { transform: translateY(-8px); box-shadow: 0 34px 70px rgba(89,18,38,.28); }
   .pw-tile::before { content: ""; position: absolute; z-index: -1; inset-inline-end: -50px; bottom: -60px; width: 240px; height: 210px; background: url(../assets/jaga-mark-white.png) center/contain no-repeat; opacity: .12; transition: transform .8s ease; }
   .pw-tile:hover::before { transform: rotate(30deg) scale(1.06); }
   .pw-tile::after { content: ""; position: absolute; z-index: -1; inset-inline-start: -120px; top: -140px; width: 360px; height: 360px; border-radius: 50%; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 0 0 50px rgba(255,255,255,.03), 0 0 0 100px rgba(255,255,255,.02); }
@@ -41,16 +41,20 @@
   .pw-tile p { color: rgba(255,255,255,.86); font-size: 13.5px; line-height: 1.75; }
   .pw-tile .meta { display: flex; gap: 8px; flex-wrap: wrap; }
   .pw-tile .meta span { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 99px; background: var(--rose); color: var(--maroon); font-weight: 700; font-size: 13.5px; }
-  .pw-tile .meta span.alt { background: #e6f4ec; color: var(--green); }
+  .pw-tile .meta span.alt { background: #e2efee; color: #1e6662; }
   .pw-tile .meta [data-lucide] { width: 15px; height: 15px; }
-  .pw-tile .foot { margin-top: auto; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.18); display: flex; justify-content: space-between; align-items: center; }
+  .pw-tile .foot { margin-top: auto; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.7); display: flex; justify-content: space-between; align-items: center; }
   .pw-tile .see { display: inline-flex; align-items: center; gap: 10px; background: #fff; color: var(--maroon); font-weight: 800; font-size: 13.5px; padding: 9px 18px; border-radius: 999px; box-shadow: 0 10px 22px rgba(0,0,0,.18); transition: .25s; }
-  .pw-tile.t5 .see { color: #005623; }
+  .pw-tile.te0 .see { color: #287f7a; }
+  .pw-tile.go0 .see { color: #8a5a00; }
+  .pw-tile.go0, .pw-tile.go0 h3 { color: #272b2d; } .pw-tile.go0 p { color: #3d3420; }
+  .pw-tile.go0 .ico, .pw-tile.go0 .field { border-color: rgba(39,43,45,.18); background: rgba(255,255,255,.35); color: #272b2d; }
+  .pw-tile.go0 .price small { color: #3d3420; }
   .pw-tile .see [data-lucide] { width: 16px; height: 16px; transition: .25s; }
   .pw-tile:hover .see [data-lucide] { transform: translateX(-5px); }
   [dir="ltr"] .pw-tile:hover .see [data-lucide] { transform: translateX(5px); }
   .pw-tile .price { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-  .pw-tile .price .free { font-family: var(--font-head); font-weight: 800; font-size: 15px; color: var(--green); background: #e3f5ec; padding: 4px 16px; border-radius: 999px; box-shadow: 0 8px 18px rgba(0,0,0,.15); }
+  .pw-tile .price .free { font-family: var(--font-head); font-weight: 800; font-size: 15px; color: var(--green); background: #e2efee; padding: 4px 16px; border-radius: 999px; box-shadow: 0 8px 18px rgba(0,0,0,.15); }
   .pw-tile .price small { font-family: var(--font-body); font-size: 11px; font-weight: 600; color: rgba(255,255,255,.8); }
 
   @media (max-width: 1300px) { .pw-tiles { grid-template-columns: repeat(2, minmax(0, 480px)); } }
@@ -105,7 +109,7 @@
       <div class="f-brand"><img src="../assets/jaga-logo-white.png" alt="Jordan Academy for Government Administration"></div>
       <div><h4>The Academy</h4><ul><li><a href="#">About Us</a></li><li><a href="pathways.html">Pathways</a></li><li><a href="courses.html">Courses</a></li></ul></div>
       <div><h4>Stay Updated</h4><ul><li><a href="#">News</a></li><li><a href="#">Help Center</a></li><li><a href="#">Contact Us</a></li></ul></div>
-      <div><h4>Legal</h4><ul><li><a href="#">Terms of Service</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Data Retention Summary</a></li></ul></div>
+      <div><h4>Quick Links</h4><ul><li><a href="#">Terms and Conditions</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Data Retention Summary</a></li></ul></div>
       <div><h4>Social Media</h4><div class="socials"><a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a><a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a><a href="#" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a></div></div>
     </div>
     <div class="footer-bottom"><span>Copyright © 2026 JAGA. All Rights Reserved.</span></div>

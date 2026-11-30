@@ -9,15 +9,15 @@
 <title>Home | JAGA e-Training Platform</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Kufi+Arabic:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/jaga.css?v=20261130c">
+<link rel="stylesheet" href="../assets/jaga.css?v=20261130j">
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-<script src="../assets/pathways.js?v=20261130"></script>
+<script src="../assets/pathways.js?v=20261130e"></script>
 <!--PAGE_STYLE:index--><style>
   /* 1. hero */
   .hero { position: relative; padding: 0; overflow: hidden;
     background: radial-gradient(900px 520px at 80% 30%, #fff 0%, rgba(255,255,255,0) 65%), linear-gradient(180deg, var(--cream) 0%, #f2e8e5 100%); }
   .hero::before { content: ""; position: absolute; inset-inline-end: -120px; top: -90px; width: 560px; height: 500px; background: url(../assets/jaga-mark.png) center/contain no-repeat; opacity: .05; pointer-events: none; }
-  .hero::after { content: ""; position: absolute; inset-inline-start: -160px; bottom: -260px; width: 620px; height: 620px; border-radius: 50%; border: 1px solid rgba(112,0,0,.12); box-shadow: 0 0 0 70px rgba(112,0,0,.025), 0 0 0 140px rgba(112,0,0,.02); pointer-events: none; }
+  .hero::after { content: ""; position: absolute; inset-inline-start: -160px; bottom: -260px; width: 620px; height: 620px; border-radius: 50%; border: 1px solid rgba(89,18,38,.12); box-shadow: 0 0 0 70px rgba(89,18,38,.025), 0 0 0 140px rgba(89,18,38,.02); pointer-events: none; }
   .hero .container { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 72px; min-height: 600px; padding-block: 64px 120px; }
   .hero .kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: var(--maroon); margin-bottom: 18px; }
   .hero .kicker::before { content: ""; width: 28px; height: 2px; background: var(--maroon); border-radius: 2px; }
@@ -25,16 +25,16 @@
   .hero h1 b { display: block; font-weight: 800; font-size: 54px; line-height: 1.35; color: var(--maroon); margin: 4px 0; }
   .hero h1 span { display: block; }
   [dir="ltr"] .hero h1 { font-size: 32px; } [dir="ltr"] .hero h1 b { font-size: 46px; }
-  .hero .btn { margin-top: 36px; box-shadow: 0 14px 30px rgba(112,0,0,.25); }
+  .hero .btn { margin-top: 36px; box-shadow: 0 14px 30px rgba(89,18,38,.25); }
   .hero-visual { position: relative; padding-bottom: 28px; padding-inline-end: 28px; }
-  .hero-visual::before { content: ""; position: absolute; top: 28px; bottom: 0; inset-inline-start: 28px; inset-inline-end: 0; border-radius: 36px; background: linear-gradient(135deg, var(--maroon), var(--maroon-900)); }
-  .hero-visual::after { content: ""; position: absolute; width: 120px; height: 120px; inset-inline-end: -52px; top: -36px; background-image: radial-gradient(circle, rgba(112,0,0,.35) 1.6px, transparent 2px); background-size: 14px 14px; }
-  .hero-visual .frame { position: relative; z-index: 1; border-radius: 36px; overflow: hidden; aspect-ratio: 5/4; border: 8px solid #fff; box-shadow: 0 30px 60px rgba(58,0,0,.18); }
+  .hero-visual::before { content: ""; position: absolute; top: 28px; bottom: 0; inset-inline-start: 28px; inset-inline-end: 0; border-radius: 36px; background: linear-gradient(135deg, #591226, #591226); }
+  .hero-visual::after { content: ""; position: absolute; width: 120px; height: 120px; inset-inline-end: -52px; top: -36px; background-image: radial-gradient(circle, rgba(89,18,38,.35) 1.6px, transparent 2px); background-size: 14px 14px; }
+  .hero-visual .frame { position: relative; z-index: 1; border-radius: 36px; overflow: hidden; aspect-ratio: 5/4; border: 8px solid #fff; box-shadow: 0 30px 60px rgba(89,18,38,.18); }
   .hero-visual .frame img { width: 100%; height: 100%; object-fit: cover; }
 
   /* 2. stats */
   .stats { margin-top: -64px; position: relative; z-index: 2; padding: 0; }
-  .stats .box { background: #fff; border-radius: 24px; display: grid; grid-template-columns: repeat(4, 1fr); box-shadow: 0 24px 60px rgba(58,0,0,.12); border: 1px solid var(--line); }
+  .stats .box { background: #fff; border-radius: 24px; display: grid; grid-template-columns: repeat(4, 1fr); box-shadow: 0 24px 60px rgba(89,18,38,.12); border: 1px solid var(--line); }
   .stat { padding: 30px 28px; display: flex; align-items: center; gap: 16px; border-inline-start: 1px solid var(--line); }
   .stat:first-child { border: 0; }
   .stat .ic { width: 54px; height: 54px; border-radius: 16px; background: var(--rose); color: var(--maroon); display: grid; place-items: center; flex-shrink: 0; }
@@ -44,21 +44,21 @@
 
   /* 3. areas */
   .area { position: relative; background: #fff; border-radius: 24px; border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; transition: .3s ease; }
-  .area:hover { transform: translateY(-6px); box-shadow: 0 28px 60px rgba(58,0,0,.14); border-color: transparent; }
+  .area:hover { transform: translateY(-6px); box-shadow: 0 28px 60px rgba(89,18,38,.14); border-color: transparent; }
   .area .band { height: 128px; position: relative; overflow: hidden; }
   .area .band::after { content: ""; position: absolute; inset-inline-end: -36px; top: -30px; width: 210px; height: 180px; background: url(../assets/jaga-mark-white.png) center/contain no-repeat; opacity: .16; transition: .5s ease; }
   .area:hover .band::after { transform: rotate(30deg) scale(1.08); }
-  .area .band.b1 { background: linear-gradient(135deg, #700000, #3a0000); }
-  .area .band.b2 { background: #005623; }
-  .area .band.b3 { background: #000; }
+  .area .band.b1 { background: linear-gradient(135deg, #6e1830, #591226); }
+  .area .band.b2 { background: linear-gradient(135deg, #2f8f89, #287f7a); }
+  .area .band.b3 { background: linear-gradient(135deg, #eab546, #e6ac32); }
   .area .band::after { inset-inline-end: -60px; top: -70px; width: 300px; height: 300px; }
-  .area .band.b3::after { opacity: .14; }
+  .area .band.b3::after { opacity: .22; }
   /* big faint logo-mark outline behind the areas section */
   .areas-sec { position: relative; overflow: hidden; }
   .areas-sec > .container { position: relative; z-index: 1; }
   .areas-sec::before { content: ""; position: absolute; inset-inline-end: 10px; top: 30px; width: 380px; height: 380px; background: url(../assets/jaga-mark.png) center/contain no-repeat; opacity: .09; transform: rotate(-12deg); pointer-events: none; }
   .areas-sec::after { content: ""; position: absolute; inset-inline-start: 10px; bottom: 30px; width: 300px; height: 300px; background: url(../assets/jaga-mark.png) center/contain no-repeat; opacity: .05; transform: rotate(18deg); pointer-events: none; }
-  .area .ic { width: 72px; height: 72px; border-radius: 20px; background: #fff; color: var(--maroon); display: grid; place-items: center; margin: -36px 28px 0; position: relative; z-index: 1; box-shadow: 0 12px 28px rgba(58,0,0,.16); }
+  .area .ic { width: 72px; height: 72px; border-radius: 20px; background: #fff; color: var(--maroon); display: grid; place-items: center; margin: -36px 28px 0; position: relative; z-index: 1; box-shadow: 0 12px 28px rgba(89,18,38,.16); }
   .area .ic [data-lucide] { width: 32px; height: 32px; stroke-width: 1.5; }
   .area .in { padding: 18px 28px 26px; display: flex; flex-direction: column; flex: 1; }
   .area h3 { font-size: 20px; margin-bottom: 20px; min-height: 2.9em; }
@@ -71,7 +71,7 @@
   .area .chips { display: flex; gap: 8px; flex-wrap: wrap; }
   .area .chips span { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 99px; background: var(--rose); color: var(--maroon); font-weight: 700; font-size: 13.5px; }
   .area .chips span [data-lucide] { width: 15px; height: 15px; }
-  .area .chips span.alt { background: #e6f4ec; color: var(--green); }
+  .area .chips span.alt { background: #e2efee; color: #1e6662; }
   .area .more { margin-top: 22px; padding-top: 18px; border-top: 1px dashed var(--line); }
 
   /* 4. pathways slider */
@@ -84,7 +84,7 @@
   /* 4. pathways (two featured pathways) */
   .pw-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
   .pw { background: #fff; border: 1px solid var(--line); border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; transition: .3s; }
-  .pw:hover { transform: translateY(-6px); box-shadow: 0 28px 60px rgba(58,0,0,.14); border-color: transparent; }
+  .pw:hover { transform: translateY(-6px); box-shadow: 0 28px 60px rgba(89,18,38,.14); border-color: transparent; }
   .pw .vis { position: relative; height: 190px; display: flex; align-items: center; gap: 20px; padding: 0 34px; overflow: hidden; }
   .pw .vis::after { content: ""; position: absolute; inset-inline-end: -40px; top: -40px; width: 260px; height: 230px; background: url(../assets/jaga-mark-white.png) center/contain no-repeat; opacity: .14; transition: .6s; }
   .pw:hover .vis::after { transform: rotate(25deg); }
@@ -107,23 +107,22 @@
   @media (max-width: 680px) { .pw .vis { height: auto; padding: 26px; } .pw .vis h3 { font-size: 21px; } .pw .body { padding: 22px; } }
 
   /* 6. why */
-  .why { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--maroon-900) 0%, #4a0000 60%, var(--maroon) 100%); color: #fff; }
+  .why { position: relative; overflow: hidden; background: #591226; color: #fff; }
   .why::before { content: ""; position: absolute; inset-inline-start: -140px; top: -120px; width: 520px; height: 470px; background: url(../assets/jaga-mark-white.png) center/contain no-repeat; opacity: .06; }
   .why::after { content: ""; position: absolute; inset-inline-end: -100px; bottom: -160px; width: 420px; height: 420px; border-radius: 50%; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 0 0 60px rgba(255,255,255,.02); }
   .why .container { position: relative; z-index: 1; }
   .why h2 { color: #fff; }
   .why .section-head p { color: #e8c4c4; }
-  .why .title-rule { background: var(--gold); }
+  .why .title-rule { background: #e6ac32; }
   .why-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-  .why-item { position: relative; border-radius: 22px; padding: 34px 22px 30px; text-align: center; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(6px); transition: .3s ease; }
-  .why-item:hover { background: #fff; transform: translateY(-8px); box-shadow: 0 24px 50px rgba(0,0,0,.25); }
-  .why-item .num { position: absolute; top: 14px; inset-inline-end: 18px; font-family: var(--font-head); font-weight: 800; font-size: 13px; color: rgba(255,255,255,.35); }
-  .why-item .ic { width: 72px; height: 72px; border-radius: 22px; margin: 0 auto 20px; display: grid; place-items: center; background: linear-gradient(135deg, #8fd6b3, var(--gold)); color: var(--maroon-900); box-shadow: 0 12px 26px rgba(0,0,0,.25); transform: rotate(-6deg); transition: .3s; }
+  .why-item { position: relative; border-radius: 22px; padding: 34px 22px 30px; text-align: center; background: #fff; border: 1px solid rgba(255,255,255,.12); transition: .3s; }
+  .why-item:hover { transform: translateY(-8px); box-shadow: 0 24px 50px rgba(0,0,0,.25); }
+  .why-item .num { position: absolute; top: 14px; inset-inline-end: 18px; font-family: var(--font-head); font-weight: 800; font-size: 13px; color: var(--rose-200); }
+  .why-item .ic { width: 72px; height: 72px; border-radius: 22px; margin: 0 auto 20px; display: grid; place-items: center; background: linear-gradient(135deg, #7a2240, #591226); color: #fff; box-shadow: 0 12px 26px rgba(89,18,38,.28); transform: rotate(-6deg); transition: .3s; }
   .why-item .ic [data-lucide] { width: 32px; height: 32px; stroke-width: 1.7; transform: rotate(6deg); }
-  .why-item h4 { color: #fff; font-size: 17.5px; margin-bottom: 6px; transition: .3s; }
-  .why-item p { color: #e8c4c4; font-size: 14px; line-height: 1.7; transition: .3s; }
-  .why-item:hover .ic { transform: rotate(0); background: linear-gradient(135deg, var(--maroon), var(--maroon-900)); color: #fff; }
-  .why-item:hover h4 { color: var(--ink); } .why-item:hover p { color: var(--ink-2); } .why-item:hover .num { color: var(--rose-200); }
+  .why-item h4 { color: var(--ink); font-size: 17.5px; margin-bottom: 6px; }
+  .why-item p { color: var(--ink-2); font-size: 14px; line-height: 1.7; }
+  .why-item:hover .ic { transform: rotate(0); background: linear-gradient(135deg, #591226, #3a0b19); color: #fff; }
 
   /* 8. partners */
   .partners { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
@@ -135,7 +134,7 @@
   .partners-sec .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
   .logo-card { height: 130px; border-radius: 16px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; padding: 18px 26px; transition: .3s; }
   .logo-card img { max-height: 90px; max-width: 100%; }
-  .logo-card:hover { box-shadow: 0 16px 36px rgba(58,0,0,.12); transform: translateY(-4px); border-color: var(--rose-200); }
+  .logo-card:hover { box-shadow: 0 16px 36px rgba(89,18,38,.12); transform: translateY(-4px); border-color: var(--rose-200); }
   .logo-card.soon { border: 1.5px dashed var(--rose-200); background: transparent; color: var(--ink-3); font-weight: 700; font-size: 14px; }
   @media (max-width: 860px) { .partners-sec .row { grid-template-columns: 1fr 1fr; } .partners-sec { padding: 60px 0; } }
 
@@ -204,7 +203,7 @@
       <div class="stat"><div class="ic"><i data-lucide="route"></i></div><div><b>3</b><span>Training Pathways</span></div></div>
       <div class="stat"><div class="ic"><i data-lucide="layers"></i></div><div><b>15</b><span>Training Modules</span></div></div>
       <div class="stat"><div class="ic"><i data-lucide="blocks"></i></div><div><b>86</b><span>Learning Blocks</span></div></div>
-      <div class="stat"><div class="ic"><i data-lucide="users"></i></div><div><b>7</b><span>Number of Teachers</span></div></div>
+      <div class="stat"><div class="ic"><i data-lucide="users"></i></div><div><b>7</b><span>Learners</span></div></div>
     </div>
   </div>
 </section>
@@ -264,7 +263,7 @@
 <!-- 6. WHY -->
 <section class="why">
   <div class="container">
-    <div class="section-head center"><h2>Why Learn with JAGA?</h2><p>A training experience designed around your time and your work in the public sector.</p><div class="title-rule"></div></div>
+    <div class="section-head center"><h2>Why Learn with JAGA?</h2><p>A training experience designed around your time and your work in the public sector.</p></div>
     <div class="why-list">
       <div class="why-item"><span class="num">01</span><div class="ic"><i data-lucide="presentation"></i></div><h4>Learn with Experts</h4><p>Certified trainers with hands-on government experience.</p></div>
       <div class="why-item"><span class="num">02</span><div class="ic"><i data-lucide="smartphone"></i></div><h4>Learn Anywhere</h4><p>In the browser or on the mobile app.</p></div>
@@ -293,7 +292,7 @@
       <div class="f-brand"><img src="../assets/jaga-logo-white.png" alt="Jordan Academy for Government Administration"></div>
       <div><h4>The Academy</h4><ul><li><a href="#">About Us</a></li><li><a href="pathways.html">Pathways</a></li><li><a href="courses.html">Courses</a></li></ul></div>
       <div><h4>Stay Updated</h4><ul><li><a href="#">News</a></li><li><a href="#">Help Center</a></li><li><a href="#">Contact Us</a></li></ul></div>
-      <div><h4>Legal</h4><ul><li><a href="#">Terms of Service</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Data Retention Summary</a></li></ul></div>
+      <div><h4>Quick Links</h4><ul><li><a href="#">Terms and Conditions</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Data Retention Summary</a></li></ul></div>
       <div><h4>Social Media</h4><div class="socials"><a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a><a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a><a href="#" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a></div></div>
     </div>
     <div class="footer-bottom"><span>Copyright © 2026 JAGA. All Rights Reserved.</span></div>

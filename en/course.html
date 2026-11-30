@@ -9,9 +9,9 @@
 <title>Strategic Leadership &amp; Planning · e-Training Platform | JAGA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Kufi+Arabic:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/jaga.css?v=20261130c">
+<link rel="stylesheet" href="../assets/jaga.css?v=20261130j">
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-<script src="../assets/pathways.js?v=20261130"></script>
+<script src="../assets/pathways.js?v=20261130e"></script>
 <!--PAGE_STYLE:course--><style>
   body { background: #fff; font-size: 17px; }
   .wide { max-width: 1640px; margin-inline: auto; padding-inline: 40px; }
@@ -28,8 +28,8 @@
   .r-btn { width: 56px; height: 56px; border-radius: 50%; background: var(--maroon); color: #fff; display: grid; place-items: center; position: relative; transition: .2s; }
   .r-btn:hover { background: var(--maroon-700); transform: translateY(-2px); }
   .r-btn [data-lucide] { width: 24px; height: 24px; }
-  .r-btn .dot { position: absolute; top: 2px; inset-inline-end: 2px; min-width: 20px; height: 20px; border-radius: 99px; background: var(--gold); color: #002b12; font-size: 11px; font-weight: 800; display: grid; place-items: center; border: 2px solid #fff; }
-  .me { width: 60px; height: 60px; border-radius: 50%; background: var(--rose); color: var(--maroon); display: grid; place-items: center; font-family: var(--font-head); font-weight: 800; font-size: 18px; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--rose-200); }
+  .r-btn .dot { position: absolute; top: 2px; inset-inline-end: 2px; min-width: 20px; height: 20px; border-radius: 99px; background: #e6ac32; color: #3a0b19; font-size: 11px; font-weight: 800; display: grid; place-items: center; border: 2px solid #fff; }
+  .me { width: 60px; height: 60px; border-radius: 50%; background: var(--rose); color: var(--maroon); display: grid; place-items: center; font-family: var(--font-head); font-weight: 800; font-size: 18px; border: 3px solid #fff; box-shadow: 0 0 0 2.5px #e6ac32; }
   .lang-sw { width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; font-weight: 800; color: var(--ink-2); }
 
   /* page header */
@@ -50,27 +50,41 @@
 
   /* body grid */
   .body { display: grid; grid-template-columns: 1fr 420px; gap: 40px; align-items: start; padding: 64px 0 140px; }
-  .panel { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 40px; box-shadow: 0 2px 10px rgba(58,0,0,.04); }
-  .panel-h { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 40px; box-shadow: 0 2px 10px rgba(89,18,38,.04); }
+  .panel-h { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
   .panel-h h2 { font-size: 26px; font-weight: 700; }
-  .panel-h .info { display: flex; gap: 24px; font-size: 15.5px; color: var(--ink-2); }
-  .panel-h .info b { color: var(--ink); font-weight: 700; }
-  .overall { display: flex; justify-content: flex-end; align-items: center; gap: 14px; margin: 24px 0 28px; font-size: 15.5px; color: var(--ink-2); }
-  .overall .circ { width: 60px; height: 60px; border-radius: 50%; background: conic-gradient(var(--maroon) 0 42%, var(--rose) 42% 100%); display: grid; place-items: center; }
-  .overall .circ b { width: 48px; height: 48px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 17px; color: var(--maroon); }
-  .overall .more { width: 60px; height: 60px; border-radius: 50%; background: var(--cream); display: grid; place-items: center; color: var(--ink-2); }
+  .panel-h .more { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: #fff; display: grid; place-items: center; color: var(--ink-2); transition: .2s; }
+  .panel-h .more:hover { border-color: var(--rose-200); color: var(--maroon); }
+  /* course summary strip: pathway · start date · overall progress (accent = course colour family) */
+  .c-sum { display: grid; grid-template-columns: 1.5fr 1fr 1.3fr; margin: 22px 0 34px; background: var(--cream); border-radius: 18px; border: 1px solid var(--line); }
+  .c-sum .it { display: flex; align-items: center; gap: 14px; padding: 18px 22px; min-width: 0; border-inline-start: 1px solid var(--line); }
+  .c-sum .it:first-child { border: 0; }
+  .c-sum .i { width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--fl1, var(--coral)), var(--fd1, var(--maroon))); }
+  .c-sum .i [data-lucide] { width: 21px; height: 21px; }
+  .c-sum small { display: block; font-size: 12.5px; color: var(--ink-3); line-height: 1.4; }
+  .c-sum b { display: block; font-family: var(--font-head); font-size: 15px; line-height: 1.5; color: var(--ink); }
+  .c-sum .prog { flex-direction: column; align-items: stretch; justify-content: center; gap: 8px; }
+  .c-sum .prog .top { display: flex; justify-content: space-between; align-items: baseline; }
+  .c-sum .prog .top b { font-size: 22px; color: var(--fd1, var(--maroon)); }
+  .c-sum .bar { height: 9px; border-radius: 99px; background: #fff; overflow: hidden; }
+  .c-sum .bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--fl1, var(--coral)), var(--fd1, var(--maroon))); }
+  @media (max-width: 900px) { .c-sum { grid-template-columns: 1fr; } .c-sum .it { border-inline-start: 0; border-top: 1px solid var(--line); } .c-sum .it:first-child { border-top: 0; } }
 
   /* section tiles */
   .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-  .tile { position: relative; background: #fff; border-radius: 6px; box-shadow: 0 4px 18px rgba(58,0,0,.09); border-top: 8px solid var(--maroon); overflow: hidden; cursor: pointer; transition: .25s; display: flex; flex-direction: column; text-align: start; }
-  .tile:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(58,0,0,.16); }
+  .tile { position: relative; background: #fff; border-radius: 6px; box-shadow: 0 4px 18px rgba(89,18,38,.09); border-top: 8px solid var(--maroon); overflow: hidden; cursor: pointer; transition: .25s; display: flex; flex-direction: column; text-align: start; }
+  .tile:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(89,18,38,.16); }
   .tile .art { min-height: 250px; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; position: relative; overflow: hidden;
-    background: radial-gradient(circle at 1px 1px, rgba(112,0,0,.08) 1.2px, transparent 0) 0 0/20px 20px, #fff; }
-  .tile .art .pic { width: 76px; height: 76px; border-radius: 28px; display: grid; place-items: center; flex-shrink: 0; background: linear-gradient(135deg, var(--maroon), var(--maroon-900)); color: #fff; box-shadow: 0 14px 30px rgba(112,0,0,.25); transform: rotate(-6deg); }
+    background: radial-gradient(circle at 1px 1px, rgba(89,18,38,.08) 1.2px, transparent 0) 0 0/20px 20px, #fff; }
+  .tile .art .pic { width: 76px; height: 76px; border-radius: 28px; display: grid; place-items: center; flex-shrink: 0; background: linear-gradient(135deg, var(--maroon), var(--maroon-900)); color: #fff; box-shadow: 0 14px 30px rgba(89,18,38,.25); transform: rotate(-6deg); }
   .tile .art .pic [data-lucide] { width: 36px; height: 36px; stroke-width: 1.5; transform: rotate(6deg); }
-  .tile .art .pic.gold { background: linear-gradient(135deg, #55bc8d, #005623); }
-  .tile .art .pic.coral { background: linear-gradient(135deg, #a33a4b, #6e1a28); }
-  .tile .art .pic.dark { background: linear-gradient(135deg, #3a0000, #1c0000); }
+  /* icon colours follow the course's colour family (set from its pathway): first tile dark, the rest light shades */
+  .tile .art .pic.d  { background: linear-gradient(135deg, var(--fd1), var(--fd2)); }
+  .tile .art .pic.l1 { background: linear-gradient(135deg, var(--fl1), var(--fl2)); }
+  .tile .art .pic.l2 { background: linear-gradient(135deg, var(--fl3), var(--fl1)); }
+  .tile .art .pic.l3 { background: linear-gradient(135deg, var(--fl2), var(--fl4)); }
+  .tile { border-top-color: var(--fd1) !important; }
+  .tile .art .t span { color: var(--fd1) !important; }
   .tile .art .t { font-family: var(--font-head); font-weight: 700; font-size: 16.5px; line-height: 1.45; color: var(--ink); }
   .tile .art .t span { display: block; color: var(--maroon); }
   .tile .foot { padding: 20px 24px 26px; border-top: 1px solid var(--line); }
@@ -79,7 +93,7 @@
   .tile .progress { height: 8px; }
   .tag { white-space: nowrap; font-size: 12.5px; font-weight: 700; padding: 4px 12px; border-radius: 999px; display: inline-flex; gap: 5px; align-items: center; }
   .tag [data-lucide] { width: 14px; height: 14px; }
-  .tag.ok { background: #e3f5ec; color: var(--green); }
+  .tag.ok { background: #e2efee; color: var(--green); }
   .tag.now { background: var(--rose); color: var(--maroon); }
   .tag.lock { background: #f1eeed; color: var(--ink-3); }
   .tile.locked { cursor: not-allowed; }
@@ -173,9 +187,13 @@
     <section class="panel" style="padding-bottom:48px">
       <div class="panel-h">
         <h2>Course Content</h2>
-        <div class="info"><span>Module start date: <b>01/10/26</b></span><span>Pathway: <b>AI Leadership</b></span></div>
+        <button class="more" aria-label="More"><i data-lucide="more-horizontal"></i></button>
       </div>
-      <div class="overall"><span>Overall progress %</span><span class="circ"><b>42</b></span><button class="more" aria-label="More"><i data-lucide="more-horizontal"></i></button></div>
+      <div class="c-sum">
+        <div class="it"><span class="i"><i data-lucide="route"></i></span><div><small>Pathway</small><b id="pwName">AI Leadership</b></div></div>
+        <div class="it"><span class="i"><i data-lucide="calendar-days"></i></span><div><small>Module start date</small><b>01/10/26</b></div></div>
+        <div class="it prog"><div class="top"><small>Overall progress</small><b>42%</b></div><div class="bar"><i style="width:42%"></i></div></div>
+      </div>
 
       <div class="tiles" id="tiles"></div>
     </section>
@@ -184,7 +202,7 @@
     <aside class="panel levels">
       <h2>Completion Levels</h2>
       <div class="star">
-        <svg viewBox="0 0 24 24"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b2435"/><stop offset="1" stop-color="#3a0000"/></linearGradient></defs><path fill="url(#sg)" d="M12 1.6l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.7l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z"/></svg>
+        <svg viewBox="0 0 24 24"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8325a"/><stop offset="1" stop-color="#591226"/></linearGradient></defs><path fill="url(#sg)" d="M12 1.6l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.7l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z"/></svg>
         <b>2</b>
       </div>
       <div class="lv-bar"><i></i><span>42%</span></div>
@@ -207,7 +225,7 @@
       <div class="f-brand"><img src="../assets/jaga-logo-white.png" alt="Jordan Academy for Government Administration"></div>
       <div><h4>The Academy</h4><ul><li><a href="#">About Us</a></li><li><a href="pathway.html">Pathways</a></li><li><a href="courses.html">Courses</a></li></ul></div>
       <div><h4>Stay Updated</h4><ul><li><a href="#">News</a></li><li><a href="#">Help Center</a></li><li><a href="#">Contact Us</a></li></ul></div>
-      <div><h4>Legal</h4><ul><li><a href="#">Terms of Service</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Data Retention Summary</a></li></ul></div>
+      <div><h4>Quick Links</h4><ul><li><a href="#">Terms and Conditions</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Data Retention Summary</a></li></ul></div>
       <div><h4>Social Media</h4><div class="socials"><a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a><a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a><a href="#" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a></div></div>
     </div>
     <div class="footer-bottom"><span>Copyright © 2026 JAGA. All Rights Reserved.</span></div>
@@ -227,17 +245,23 @@
   const MOD = PW.modules[MI];
   document.querySelector('.page-head .kicker').textContent = `${t(PW.title)} · ${t(UI.module)} ${MI + 1}`;
   document.querySelector('.page-head h1').textContent = t(MOD.title);
-  document.querySelector('.panel-h .info span:last-child b').textContent = t(PW.title);
+  document.getElementById('pwName').textContent = t(PW.title);
   document.title = `${moduleTitle(MOD)} | JAGA`;
   const langA = document.querySelector('.lang-sw'); langA.href = langA.getAttribute('href').split('?')[0] + `?p=${PW.id}&m=${MI}`;
   const ICON_SET = ['trending-up', 'clipboard-check', 'repeat', 'pie-chart', 'theater', 'file-check', 'layers', 'target'];
   const ICONS = MOD.blocks.en.map((_, i) => ICON_SET[i % ICON_SET.length]);
-  const COLORS = MOD.blocks.en.map((_, i) => ['', 'coral', 'dark', 'gold'][i % 4]);
+  // colour family of this course's pathway (burgundy / teal / gold), as on the course cards
+  const SHADES = {
+    bu: ['#591226', '#3a0b19', '#b0456a', '#891638', '#c4607f', '#a8325a'],
+    te: ['#1e6662', '#123f3d', '#52b1a9', '#3a9d96', '#7cc6bf', '#287f7a'],
+    go: ['#a8700e', '#7d5208', '#f0c466', '#e6ac32', '#f5d58f', '#d39a24'] }[FAMILY[PW.id] || 'bu'];
+  ['--fd1', '--fd2', '--fl1', '--fl2', '--fl3', '--fl4'].forEach((v, i) => document.documentElement.style.setProperty(v, SHADES[i]));
+  const COLORS = MOD.blocks.en.map((_, i) => ['l1', 'l2', 'l3'][i % 3]);
   const STATUS = MOD.blocks.en.map((_, i) => i === 0 ? 'ok' : i === 1 ? 'now' : 'todo');
   const split = s => { const w = s.split(' '); const k = Math.ceil(w.length / 2); return [w.slice(0, k).join(' '), w.slice(k).join(' ')]; };
   const LCA = [['book-open-text', ...A.learn], ['messages-square', ...A.collab], ['file-pen-line', ...A.apply]];
   const sections = [
-    [T.general, T.introA, T.introB, 'compass', '', 'ok', 3, 3, []],
+    [T.general, T.introA, T.introB, 'compass', 'd', 'ok', 3, 3, []],
     ...t(MOD.blocks).map((b, i) => { const [l1, l2] = split(b); const st = STATUS[i];
       const n = getActivities(PW, MI, i).length;
       return [`${t(UI.block)} ${i + 1}`, l1, l2, ICONS[i], COLORS[i], st, st === 'ok' ? n : st === 'now' ? 1 : 0, n, LCA]; }),
