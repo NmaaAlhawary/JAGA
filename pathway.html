@@ -194,8 +194,8 @@
 
 <script>
   const L = {
-    ar: { overview: 'وصف المسار', outcomes: 'مخرجات التعلّم', outLead: 'في نهاية هذا المسار، سيكون المتعلمون قادرين على:', ska: 'المهارات والمعارف والاتجاهات', skills: 'المهارات', knowledge: 'المعارف', attitude: 'الاتجاهات', audience: 'الفئة المستهدفة ومجالات الممارسة', aud2: 'الفئة المستهدفة', fields: 'يدعم المسار التطبيق في المجالات التالية', plan: 'الخطة الدراسية التفصيلية', planNote: 'تعرض الخطة تسلسل المساقات والكتل.', enroll: 'سجّل الآن', inPath: 'المساقات في هذا المسار', blocksF: 'كتل التعلّم', cert: 'شهادة إتمام', yes: 'نعم' },
-    en: { overview: 'Pathway Description', outcomes: 'Pathway Learning Outcomes', outLead: 'By the end of this pathway, learners will be able to:', ska: 'Skills, Knowledge and Attitude', skills: 'Skills', knowledge: 'Knowledge', attitude: 'Attitude', audience: 'Target Audience and Field of Practice', aud2: 'Target audience', fields: 'The pathway supports application in the following fields', plan: 'Pathway Detailed Study Plan', planNote: 'The study plan presents the course and block sequence.', enroll: 'Enroll Now', inPath: 'Modules in this pathway', blocksF: 'Learning blocks', cert: 'Certificate of Completion', yes: 'Yes' },
+    ar: { overview: 'وصف المسار', outcomes: 'مخرجات التعلّم', outLead: 'في نهاية هذا المسار، سيكون المتعلمون قادرين على:', ska: 'المهارات والمعارف والاتجاهات', skills: 'المهارات', knowledge: 'المعارف', attitude: 'الاتجاهات', audience: 'الفئة المستهدفة ومجالات الممارسة', aud2: 'الفئة المستهدفة', fields: 'يدعم المسار التطبيق في المجالات التالية', plan: 'الخطة الدراسية التفصيلية', planNote: 'تعرض الخطة تسلسل المساقات والوحدات.', enroll: 'سجّل الآن', inPath: 'المساقات في هذا المسار', blocksF: 'وحدات التعلّم', cert: 'شهادة إتمام', yes: 'نعم' },
+    en: { overview: 'Pathway Description', outcomes: 'Pathway Learning Outcomes', outLead: 'By the end of this pathway, learners will be able to:', ska: 'Skills, Knowledge and Attitude', skills: 'Skills', knowledge: 'Knowledge', attitude: 'Attitude', audience: 'Target Audience and Field of Practice', aud2: 'Target audience', fields: 'The pathway supports application in the following fields', plan: 'Pathway Detailed Study Plan', planNote: 'The study plan presents the course and unit sequence.', enroll: 'Enroll Now', inPath: 'Modules in this pathway', blocksF: 'Learning units', cert: 'Certificate of Completion', yes: 'Yes' },
   }[LANG];
   const $ = id => document.getElementById(id);
   const P = findPathway(new URLSearchParams(location.search).get('p'));
@@ -203,7 +203,7 @@
   $('pField').textContent = t(P.field);
   $('pTitle').textContent = t(P.title);
   $('pSummary').textContent = t(P.summary);
-  $('pStats').innerHTML = `<span><i data-lucide="layers"></i>${P.modules.length} ${t(UI.modules)}</span><span class="alt"><i data-lucide="blocks"></i>${blockCount(P)} كتلة</span>`;
+  $('pStats').innerHTML = `<span><i data-lucide="layers"></i>${P.modules.length} ${t(UI.modules)}</span><span class="alt"><i data-lucide="blocks"></i>${blockCount(P)} وحدة</span>`;
   $('pPrice').innerHTML = `${t(UI.free)} <small>${t(UI.freeFor)}</small>`;
   $('pEnroll').textContent = L.enroll; $('pEnroll').href = `course.html?p=${P.id}&m=0`;
   $('pFacts').innerHTML = [['layers', L.inPath, P.modules.length], ['blocks', L.blocksF, blockCount(P)], ['award', L.cert, L.yes]]

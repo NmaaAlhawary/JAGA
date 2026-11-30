@@ -8,9 +8,9 @@ const t = v => (v && typeof v === 'object' && !Array.isArray(v) && ('ar' in v ||
 const UI = {
   modules: { ar: 'مساقات', en: 'modules' },
   module: { ar: 'المساق', en: 'Module' },
-  blocks: { ar: 'كتلة تعلّم', en: 'learning blocks' },
-  blocksShort: { ar: 'كتل', en: 'blocks' },
-  block: { ar: 'الكتلة', en: 'Block' },
+  blocks: { ar: 'وحدة تعلّم', en: 'learning units' },
+  blocksShort: { ar: 'وحدات', en: 'units' },
+  block: { ar: 'الوحدة', en: 'Unit' },
   seePathway: { ar: 'عرض المسار', en: 'See Pathway' },
   viewCourse: { ar: 'التفاصيل', en: 'Details' },
   free: { ar: 'مجاني', en: 'Free' },
