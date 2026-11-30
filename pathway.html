@@ -9,7 +9,7 @@
 <title>برنامج القيادات الحكومية الواعدة | JAGA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Kufi+Arabic:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/jaga.css?v=20261130j">
+<link rel="stylesheet" href="assets/jaga.css?v=20261130p">
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <script src="assets/pathways.js?v=20261130e"></script>
 <style>
@@ -21,7 +21,7 @@
   .p-hero h1 { color: #fff; font-size: 42px; margin: 8px 0 16px; }
   .p-hero p { color: #f0d0d0; font-size: 16.5px; }
   .buy { background: #fff; color: var(--ink); border-radius: 22px; padding: 28px; box-shadow: var(--shadow-lg); }
-  .buy .price { font-size: 32px; }
+  .buy .price { font-size: 32px; color: #287f7a; }
   .buy .btn { width: 100%; margin-top: 16px; }
   .facts { list-style: none; margin-top: 20px; }
   .facts li { display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
@@ -59,9 +59,11 @@
   .member p { font-size: 13.5px; color: var(--ink-3); }
 
 
-  .p-hero .stats-row { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 22px; font-size: 14.5px; color: #f0d0d0; }
-  .p-hero .stats-row span { display: inline-flex; gap: 8px; align-items: center; }
-  .p-hero .stats-row [data-lucide] { width: 18px; height: 18px; color: #fff; }
+  /* same course / block tags as the pathway cards */
+  .p-hero .stats-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+  .p-hero .stats-row span { display: inline-flex; gap: 8px; align-items: center; padding: 9px 18px; border-radius: 99px; background: var(--rose); color: var(--maroon); font-weight: 700; font-size: 15px; box-shadow: 0 8px 20px rgba(0,0,0,.15); }
+  .p-hero .stats-row span.alt { background: #e2efee; color: #1e6662; }
+  .p-hero .stats-row [data-lucide] { width: 18px; height: 18px; }
 
   /* outcomes */
   .outcomes { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 8px; counter-reset: o; }
@@ -201,7 +203,7 @@
   $('pField').textContent = t(P.field);
   $('pTitle').textContent = t(P.title);
   $('pSummary').textContent = t(P.summary);
-  $('pStats').innerHTML = `<span><i data-lucide="layers"></i> ${P.modules.length} ${t(UI.modules)}</span><span><i data-lucide="blocks"></i> ${blockCount(P)} ${t(UI.blocks)}</span>`;
+  $('pStats').innerHTML = `<span><i data-lucide="layers"></i>${P.modules.length} ${t(UI.modules)}</span><span class="alt"><i data-lucide="blocks"></i>${blockCount(P)} كتلة</span>`;
   $('pPrice').innerHTML = `${t(UI.free)} <small>${t(UI.freeFor)}</small>`;
   $('pEnroll').textContent = L.enroll; $('pEnroll').href = `course.html?p=${P.id}&m=0`;
   $('pFacts').innerHTML = [['layers', L.inPath, P.modules.length], ['blocks', L.blocksF, blockCount(P)], ['award', L.cert, L.yes]]
@@ -221,7 +223,7 @@
   $('hPlan').textContent = L.plan; $('pPlanNote').textContent = L.planNote;
   $('acc').innerHTML = P.modules.map((m, i) => `
     <div class="acc-item ${i === 0 ? 'open' : ''}">
-      <button><span class="n">${i + 1}</span><div style="flex:1"><h3>${t(m.title)}</h3><span class="meta">${t(UI.module)} ${i + 1} · ${m.blocks.en.length} ${t(UI.blocksShort)}</span></div><i data-lucide="chevron-down" class="chev"></i></button>
+      <button><span class="n">${i + 1}</span><div style="flex:1"><h3>${t(m.title)}</h3><span class="meta">${t(UI.module)} ${i + 1}</span></div><i data-lucide="chevron-down" class="chev"></i></button>
       <div class="acc-body"><ol class="blocks">${t(m.blocks).map((b, j) => `<li><div class="bt">${b}${m.subs ? `<small>${t(m.subs)[j]}</small>` : ''}</div></li>`).join('')}</ol></div>
     </div>`).join('');
   document.querySelectorAll('.acc-item > button').forEach(b => b.onclick = () => b.parentElement.classList.toggle('open'));
