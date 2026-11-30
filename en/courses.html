@@ -9,9 +9,9 @@
 <title>Courses | JAGA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Kufi+Arabic:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/jaga.css?v=20261130q">
+<link rel="stylesheet" href="../assets/jaga.css?v=20261130t">
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-<script src="../assets/pathways.js?v=20261130e"></script>
+<script src="../assets/pathways.js?v=20261130f"></script>
 <!--PAGE_STYLE:courses--><style>
   /* 1. title + intro */
   .c-hero { background: var(--cream); padding: 64px 0; position: relative; overflow: hidden; }
@@ -21,7 +21,7 @@
 
   /* 2. count + search + filters */
   .bar { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 260px); gap: 10px; align-items: center; justify-content: start; margin-bottom: 32px; }
-  .bar .search, .bar .select { min-width: 0; width: 100%; }
+  .bar .search, .bar .select, .bar .dd { min-width: 0; width: 100%; }
   
   @media (max-width: 600px) { .bar { grid-template-columns: 1fr; } }
   .bar .count { font-weight: 700; color: var(--ink-2); margin-inline-end: auto; }
@@ -31,6 +31,25 @@
   .select { appearance: none; -webkit-appearance: none; border: 1px solid var(--line); border-radius: 999px; padding: 11px 20px; padding-inline-end: 46px; font: inherit; font-size: 14.5px; color: var(--ink-2); min-width: 190px; cursor: pointer;
     background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23591226' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat left 20px center; transition: .2s; }
   [dir="ltr"] .select { background-position: right 20px center; }
+  /* custom pathway dropdown (replaces the native select list) */
+  .dd { position: relative; }
+  .dd-btn { width: 100%; display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 11px 20px; font: inherit; font-size: 14.5px; color: var(--ink-2); cursor: pointer; transition: .2s; text-align: start; }
+  .dd-btn:hover, .dd.open .dd-btn { border-color: var(--rose-200); box-shadow: 0 0 0 4px var(--rose); }
+  .dd-btn .lbl { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dd-btn [data-lucide] { width: 17px; height: 17px; color: var(--maroon); transition: transform .2s; flex-shrink: 0; }
+  .dd.open .dd-btn .chev { transform: rotate(180deg); }
+  .dd-menu { position: absolute; top: calc(100% + 8px); inset-inline: 0; min-width: 320px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 50px rgba(89,18,38,.16); padding: 8px; z-index: 30; display: none; }
+  .dd.open .dd-menu { display: block; animation: ddIn .16s ease; }
+  @keyframes ddIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  .dd-opt { width: 100%; display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 12px; font: inherit; font-size: 14.5px; color: var(--ink); text-align: start; cursor: pointer; background: none; border: 0; }
+  .dd-opt:hover { background: var(--cream); }
+  .dd-opt.on { background: var(--rose); color: var(--maroon); font-weight: 700; }
+  .dd-opt .dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; background: var(--c, var(--ink-3)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, #999) 18%, #fff); }
+  .dd-opt .txt { flex: 1; }
+  .dd-opt .n { font-size: 12.5px; color: var(--ink-3); font-weight: 600; }
+  .dd-opt .ok { width: 16px; height: 16px; color: var(--maroon); visibility: hidden; }
+  .dd-opt.on .ok { visibility: visible; }
+
   .select:hover, .select:focus { border-color: var(--rose-200); outline: 0; box-shadow: 0 0 0 4px var(--rose); }
   .search:focus-within { border-color: var(--rose-200); box-shadow: 0 0 0 4px var(--rose); }
   .search { padding-block: 11px; }
@@ -79,7 +98,8 @@
   <div class="container">
     <div class="bar">
       <label class="search"><i data-lucide="search"></i><input id="q" placeholder="Search Courses"></label>
-      <select class="select" id="fPath"><option value="">Pathway</option></select>
+      <select id="fPath" hidden><option value="">Pathway</option></select>
+      <div class="dd" id="ddPath"><button type="button" class="dd-btn"><i data-lucide="route"></i><span class="lbl">Pathway</span><i data-lucide="chevron-down" class="chev"></i></button><div class="dd-menu" role="listbox"></div></div>
     </div>
     <div class="grid g4" id="grid"></div>
   </div>
@@ -94,7 +114,7 @@
       <div><h4>Quick Links</h4><ul><li><a href="#">Terms and Conditions</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Data Retention Summary</a></li></ul></div>
       <div><h4>Social Media</h4><div class="socials"><a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a><a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a><a href="#" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a></div></div>
     </div>
-    <div class="footer-bottom"><span>Copyright © 2026 JAGA. All Rights Reserved.</span> <span class="pw-by">· Powered by <a href="https://htux.org" target="_blank" rel="noopener">HTUx.org</a></span></div>
+    <div class="footer-bottom"><span>Copyright © 2026 JAGA. All Rights Reserved.</span> <span class="pw-by">Powered by <a href="https://htux.org" target="_blank" rel="noopener">HTUx.org</a></span></div>
   </div>
 </footer><!--/FOOTER-->
 
@@ -109,6 +129,20 @@
     trainer: TRAINERS[(pi * 2 + mi) % TRAINERS.length], icon: m.icon, thumb: m.thumb, pid: p.id })));
   const fill = (id, vals) => document.getElementById(id).insertAdjacentHTML('beforeend', [...new Set(vals)].map(v => `<option>${v}</option>`).join(''));
   fill('fPath', courses.map(c => c.path));
+
+  // build the custom pathway dropdown (colour dot = pathway colour family)
+  const DOT = { bu: '#591226', te: '#287f7a', go: '#e6ac32' };
+  const dd = document.getElementById('ddPath'), ddMenu = dd.querySelector('.dd-menu'), ddLbl = dd.querySelector('.lbl');
+  const ddOpts = [['', 'All pathways', '', courses.length], ...PATHWAYS.map(p => [t(p.title), t(p.title), DOT[FAMILY[p.id]], p.modules.length])];
+  ddMenu.innerHTML = ddOpts.map(([v, txt, c, n]) => `<button type="button" class="dd-opt${v ? '' : ' on'}" data-v="${v}"${c ? ` style="--c:${c}"` : ''}><span class="dot"></span><span class="txt">${txt}</span><span class="n">${n}</span><i data-lucide="check" class="ok"></i></button>`).join('');
+  dd.querySelector('.dd-btn').onclick = e => { e.stopPropagation(); dd.classList.toggle('open'); };
+  document.addEventListener('click', () => dd.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') dd.classList.remove('open'); });
+  ddMenu.querySelectorAll('.dd-opt').forEach(o => o.onclick = () => {
+    fPath.value = o.dataset.v; ddLbl.textContent = o.dataset.v || 'Pathway';
+    ddMenu.querySelectorAll('.dd-opt').forEach(x => x.classList.toggle('on', x === o));
+    dd.classList.remove('open'); render();
+  });
 
   function render() {
     const q = document.getElementById('q').value.trim().toLowerCase(), p = fPath.value;

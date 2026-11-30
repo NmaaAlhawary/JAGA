@@ -151,7 +151,7 @@ section { padding: 96px 0; }
 .te1 { background: linear-gradient(135deg, #287f7a, #123f3d); }
 .te2 { background: linear-gradient(135deg, #52b1a9, #2f8f89); }
 .te3 { background: linear-gradient(135deg, #1e6662, #123f3d); }
-.go0 { background: linear-gradient(135deg, #eab546, #e6ac32); }
+.go0 { background: #e6ac32; }
 .go1 { background: linear-gradient(135deg, #e6ac32, #c4861a); }
 .go2 { background: linear-gradient(135deg, #f0c466, #e6ac32); }
 .go3 { background: linear-gradient(135deg, #c4861a, #9a6812); }
@@ -211,10 +211,11 @@ section { padding: 96px 0; }
 .socials a { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); display: grid; place-items: center; }
 .socials a:hover { background: var(--maroon); border-color: var(--maroon); }
 .socials [data-lucide] { width: 17px; height: 17px; }
-.footer-bottom .pw-by { margin-inline-start: 6px; }
-.footer-bottom .pw-by a { color: #e6ac32; font-weight: 700; }
+.footer-bottom .pw-by { margin-inline-start: 0; }
+[dir="rtl"] .footer-bottom .pw-by { order: -1; } /* keep "Powered by" on the right in both languages */
+.footer-bottom .pw-by a { color: inherit; font-weight: inherit; }
 .footer-bottom .pw-by a:hover { text-decoration: underline; }
-.footer-bottom { margin-top: 56px; border-top: 1px solid rgba(255,255,255,.1); padding: 22px 0; display: flex; justify-content: center; text-align: center; font-size: 13px; color: #b98c8c; position: relative; }
+.footer-bottom { margin-top: 56px; border-top: 1px solid rgba(255,255,255,.1); padding: 22px 0; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #b98c8c; position: relative; }
 
 /* ---------- design-review switcher (mockup only) ---------- */
 .mock-nav {
