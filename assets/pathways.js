@@ -123,7 +123,7 @@ const PATHWAYS = [
     },
     modules: [
       { icon: 'telescope', thumb: 't1',
-        title: { ar: 'أساسيات استراتيجية الذكاء الاصطناعي واستشراف المستقبل', en: 'AI Strategy and Foresight Essentials' },
+        title: { ar: 'أساسيات استراتيجية الذكاء الاصطناعي والتخطيط المستقبلي', en: 'AI Strategy and Foresight Essentials' },
         blocks: {
           ar: ['التعرّف على اتجاهات الذكاء الاصطناعي واستشرافها', 'تقييم جاهزية المؤسسات للذكاء الاصطناعي', 'مبادئ التنفيذ المرن للذكاء الاصطناعي', 'خيارات المحفظة والاستشراف الاستراتيجي', 'محاكاة حالة: جاهزية الذكاء الاصطناعي وتنفيذه'],
           en: ['Recognizing AI Trends and Foresight', 'Assessing AI Readiness in Organizations', 'Principles of Adaptive AI Delivery', 'Portfolio Choices and Strategic Foresight', 'Case Simulation: AI Readiness and Delivery']

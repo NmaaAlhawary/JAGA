@@ -59,7 +59,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .btn-ghost { color: var(--maroon); background: var(--rose); }
 .btn-ghost:hover { background: var(--rose-200); }
 .btn-white { background: #fff; color: var(--maroon); }
-.btn-white:hover { background: var(--rose); }
+.btn-white:hover { background: #e6ac32; color: var(--maroon-900); transform: translateY(-1px); box-shadow: 0 10px 24px rgba(0,0,0,.2); }
 .btn-lg { padding: 16px 32px; font-size: 16px; }
 .btn-sm { padding: 8px 16px; font-size: 13px; }
 
