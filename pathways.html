@@ -87,7 +87,7 @@
   <div class="container">
     <div>
       <h1>المسارات التدريبية</h1>
-      <p>مسارات متكاملة في الذكاء الاصطناعي للقطاع العام، تتكوّن كل منها من مساقات وكتل تعلّم. نعمل على إضافة المزيد من المسارات قريباً.</p>
+      <p>مسارات متكاملة في الذكاء الاصطناعي للقطاع العام، تتكوّن كل منها من مساقات ووحدات تعلّم. نعمل على إضافة المزيد من المسارات قريباً.</p>
     </div>
     <div class="pw-stats" id="stats"></div>
   </div>
@@ -117,7 +117,7 @@
 
 <script>
   const ARROW = LANG === 'ar' ? 'arrow-left' : 'arrow-right';
-  const S = ['مسارات تدريبية', 'مساقات تدريبية', 'كتلة تعلّم'];
+  const S = ['مسارات تدريبية', 'مساقات تدريبية', 'وحدة تعلّم'];
   document.getElementById('stats').innerHTML = [['route', PATHWAYS.length], ['layers', PATHWAYS.reduce((n, p) => n + p.modules.length, 0)], ['blocks', PATHWAYS.reduce((n, p) => n + blockCount(p), 0)]]
     .map(([i, n], k) => `<div><b data-to="${n}">0</b><span>${S[k]}</span></div>`).join('');
   document.getElementById('tiles').innerHTML = PATHWAYS.map(p => `
@@ -125,7 +125,7 @@
       <div class="top"><span class="ico"><i data-lucide="${p.icon}"></i></span><span class="field">${t(p.field)}</span></div>
       <h3>${t(p.title)}</h3>
       <p>${t(p.summary)}</p>
-      <div class="meta"><span><i data-lucide="layers"></i>${p.modules.length} ${t(UI.modules)}</span><span class="alt"><i data-lucide="blocks"></i>${blockCount(p)} كتلة</span></div>
+      <div class="meta"><span><i data-lucide="layers"></i>${p.modules.length} ${t(UI.modules)}</span><span class="alt"><i data-lucide="blocks"></i>${blockCount(p)} وحدة</span></div>
       <div class="foot"><span class="see">${t(UI.seePathway)} <i data-lucide="${ARROW}"></i></span><span class="price"><span class="free">${t(UI.free)}</span><small>${t(UI.freeFor)}</small></span></div>
     </a>`).join('');
   // count-up for the hero numbers
