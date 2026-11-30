@@ -10,7 +10,7 @@ FOOTER = '''<!--FOOTER--><footer class="site-footer">
       <div><h4>Quick Links</h4><ul><li><a href="#">Terms and Conditions</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Data Retention Summary</a></li></ul></div>
       <div><h4>Social Media</h4><div class="socials"><a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a><a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a><a href="#" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a></div></div>
     </div>
-    <div class="footer-bottom"><span>Copyright © 2026 JAGA. All Rights Reserved.</span></div>
+    <div class="footer-bottom"><span>Copyright © 2026 JAGA. All Rights Reserved.</span> <span class="pw-by">· Powered by <a href="https://htux.org" target="_blank" rel="noopener">HTUx.org</a></span></div>
   </div>
 </footer><!--/FOOTER-->'''
 for p in ['index', 'pathway', 'pathways', 'courses', 'course', 'activity']:
