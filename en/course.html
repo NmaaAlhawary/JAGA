@@ -9,7 +9,7 @@
 <title>Strategic Leadership &amp; Planning · e-Training Platform | JAGA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Kufi+Arabic:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/jaga.css?v=20261130j">
+<link rel="stylesheet" href="../assets/jaga.css?v=20261130p">
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <script src="../assets/pathways.js?v=20261130e"></script>
 <!--PAGE_STYLE:course--><style>
@@ -37,12 +37,12 @@
   .page-head .kicker { font-size: 16px; font-weight: 700; color: var(--maroon); }
   .page-head h1 { font-size: 40px; margin-top: 6px; max-width: 1000px; margin-inline: auto; }
   .page-head .sub { color: var(--ink-3); font-size: 17px; margin-top: 4px; }
-  .edit-btn { display: inline-flex; align-items: center; gap: 10px; background: #6f7378; color: #fff; padding: 16px 28px; border-radius: 10px; font-size: 18px; font-weight: 600; margin: 8px 0 36px; }
+  .edit-btn { display: inline-flex; align-items: center; gap: 8px; background: #6f7378; color: #fff; padding: 9px 18px; border-radius: 9px; font-size: 14.5px; font-weight: 600; margin: 8px 0 36px; }
   .edit-btn:hover { background: #5d6166; }
-  .edit-btn [data-lucide] { width: 20px; height: 20px; }
+  .edit-btn [data-lucide] { width: 16px; height: 16px; }
 
   /* secondary nav bar */
-  .sec-bar { background: var(--maroon-900); border-radius: 14px; padding: 12px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .sec-bar { background: var(--maroon); border-radius: 14px; padding: 12px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
   .sec-bar a { padding: 14px 24px; border-radius: 10px; font-size: 18px; font-weight: 600; color: #f0d0d0; display: inline-flex; align-items: center; gap: 6px; }
   .sec-bar a:hover { color: #fff; background: rgba(255,255,255,.08); }
   .sec-bar a.on { background: #fff; color: var(--maroon); font-weight: 700; }
@@ -56,18 +56,18 @@
   .panel-h .more { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: #fff; display: grid; place-items: center; color: var(--ink-2); transition: .2s; }
   .panel-h .more:hover { border-color: var(--rose-200); color: var(--maroon); }
   /* course summary strip: pathway · start date · overall progress (accent = course colour family) */
-  .c-sum { display: grid; grid-template-columns: 1.5fr 1fr 1.3fr; margin: 22px 0 34px; background: var(--cream); border-radius: 18px; border: 1px solid var(--line); }
+  .c-sum { display: grid; grid-template-columns: 1.5fr 1fr 1.3fr; margin: 22px 0 34px; background: transparent; border-radius: 18px; border: 1px solid var(--line); }
   .c-sum .it { display: flex; align-items: center; gap: 14px; padding: 18px 22px; min-width: 0; border-inline-start: 1px solid var(--line); }
   .c-sum .it:first-child { border: 0; }
-  .c-sum .i { width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--fl1, var(--coral)), var(--fd1, var(--maroon))); }
-  .c-sum .i [data-lucide] { width: 21px; height: 21px; }
+  .c-sum .i { flex-shrink: 0; display: grid; place-items: center; color: var(--fd1, var(--maroon)); }
+  .c-sum .i [data-lucide] { width: 28px; height: 28px; stroke-width: 1.6; }
   .c-sum small { display: block; font-size: 12.5px; color: var(--ink-3); line-height: 1.4; }
   .c-sum b { display: block; font-family: var(--font-head); font-size: 15px; line-height: 1.5; color: var(--ink); }
   .c-sum .prog { flex-direction: column; align-items: stretch; justify-content: center; gap: 8px; }
   .c-sum .prog .top { display: flex; justify-content: space-between; align-items: baseline; }
-  .c-sum .prog .top b { font-size: 22px; color: var(--fd1, var(--maroon)); }
-  .c-sum .bar { height: 9px; border-radius: 99px; background: #fff; overflow: hidden; }
-  .c-sum .bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--fl1, var(--coral)), var(--fd1, var(--maroon))); }
+  .c-sum .prog .top b { font-size: 22px; color: #a8700e; }
+  .c-sum .bar { height: 9px; border-radius: 99px; background: #f8e6b5; overflow: hidden; }
+  .c-sum .bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #f0c466, #e6ac32); }
   @media (max-width: 900px) { .c-sum { grid-template-columns: 1fr; } .c-sum .it { border-inline-start: 0; border-top: 1px solid var(--line); } .c-sum .it:first-child { border-top: 0; } }
 
   /* section tiles */
@@ -120,9 +120,9 @@
   .levels h2 { font-size: 24px; margin-bottom: 20px; }
   .star { position: relative; width: 240px; height: 230px; margin: 0 auto; }
   .star svg { width: 100%; height: 100%; }
-  .star b { position: absolute; inset: 0; display: grid; place-items: center; padding-top: 22px; font-family: var(--font-head); font-size: 72px; font-weight: 800; color: #fff; }
-  .lv-bar { height: 36px; border-radius: 8px; background: var(--rose); overflow: hidden; position: relative; margin-top: 16px; }
-  .lv-bar i { display: block; height: 100%; width: 42%; background: linear-gradient(90deg, var(--coral), var(--maroon)); }
+  .star b { position: absolute; inset: 0; display: grid; place-items: center; padding-top: 22px; font-family: var(--font-head); font-size: 72px; font-weight: 800; color: #fff; text-shadow: 0 2px 6px rgba(125,82,8,.45); }
+  .lv-bar { height: 36px; border-radius: 8px; background: #f8e6b5; overflow: hidden; position: relative; margin-top: 16px; }
+  .lv-bar i { display: block; height: 100%; width: 42%; background: linear-gradient(90deg, #f0c466, #e6ac32); }
   [dir="rtl"] .lv-bar i { margin-inline-start: 0; }
   .lv-bar span { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; font-size: 15px; color: var(--ink); }
   .lv-links { display: flex; justify-content: center; gap: 36px; margin-top: 20px; }
@@ -131,8 +131,8 @@
   .lv-links [data-lucide] { width: 20px; height: 20px; }
   .lv-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 26px; text-align: center; font-size: 12.5px; color: var(--ink-3); }
   .lv-steps i { display: block; height: 6px; border-radius: 9px; background: var(--rose); margin-bottom: 6px; }
-  .lv-steps .on i { background: var(--maroon); }
-  .lv-steps .on { color: var(--maroon); font-weight: 700; }
+  .lv-steps .on i { background: #e6ac32; }
+  .lv-steps .on { color: #a8700e; font-weight: 700; }
 
   /* floating options button */
   .options { position: fixed; bottom: 22px; inset-inline-end: 22px; z-index: 90; display: inline-flex; align-items: center; gap: 10px; background: #6f7378; color: #fff; padding: 16px 24px; border-radius: 8px; font-size: 18px; font-weight: 600; box-shadow: 0 10px 24px rgba(0,0,0,.18); }
@@ -202,7 +202,7 @@
     <aside class="panel levels">
       <h2>Completion Levels</h2>
       <div class="star">
-        <svg viewBox="0 0 24 24"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8325a"/><stop offset="1" stop-color="#591226"/></linearGradient></defs><path fill="url(#sg)" d="M12 1.6l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.7l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z"/></svg>
+        <svg viewBox="0 0 24 24"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0c466"/><stop offset="1" stop-color="#c4861a"/></linearGradient></defs><path fill="url(#sg)" d="M12 1.6l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.7l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z"/></svg>
         <b>2</b>
       </div>
       <div class="lv-bar"><i></i><span>42%</span></div>

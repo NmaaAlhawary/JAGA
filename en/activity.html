@@ -9,7 +9,7 @@
 <title>Activity · e-Training Platform | JAGA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Kufi+Arabic:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/jaga.css?v=20261130j">
+<link rel="stylesheet" href="../assets/jaga.css?v=20261130p">
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <script src="../assets/pathways.js?v=20261130e"></script>
 <!--PAGE_STYLE:activity--><style>
@@ -57,11 +57,12 @@
   /* activity icon */
   .ai { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; color: #fff; }
   .ai [data-lucide] { width: 22px; height: 22px; }
-  .ai.video { background: linear-gradient(135deg, var(--maroon), var(--maroon-900)); }
-  .ai.read { background: linear-gradient(135deg, #3a9d96, #123f3d); }
-  .ai.forum { background: linear-gradient(135deg, #3a9d96, #123f3d); }
-  .ai.quiz { background: linear-gradient(135deg, #a33a4b, #6e1a28); }
-  .ai.assign { background: linear-gradient(135deg, #5a3a3a, #2b1a1a); }
+  /* activity icons use the course's colour family (as on the course cards): video dark, the rest lighter shades */
+  .ai.video { background: linear-gradient(135deg, var(--fd1, #591226), var(--fd2, #3a0b19)); }
+  .ai.read { background: linear-gradient(135deg, var(--fl1, #b0456a), var(--fl2, #891638)); }
+  .ai.forum { background: linear-gradient(135deg, var(--fl3, #c4607f), var(--fl1, #b0456a)); }
+  .ai.quiz { background: linear-gradient(135deg, var(--fl2, #891638), var(--fl4, #a8325a)); }
+  .ai.assign { background: linear-gradient(135deg, var(--fl4, #a8325a), var(--fd1, #591226)); }
   .ai.lg { width: 68px; height: 68px; } .ai.lg [data-lucide] { width: 30px; height: 30px; }
 
   /* main */
@@ -69,7 +70,7 @@
   .a-head { display: flex; align-items: center; gap: 20px; }
   .a-head small { display: block; font-size: 13px; font-weight: 700; letter-spacing: .6px; color: var(--ink-3); text-transform: uppercase; }
   .a-head h1 { font-size: 28px; line-height: 1.45; }
-  .a-tabs { margin: 30px 0 26px; background: var(--maroon-900); border-radius: 12px; padding: 10px; display: flex; gap: 4px; flex-wrap: wrap; }
+  .a-tabs { margin: 30px 0 26px; background: var(--maroon); border-radius: 12px; padding: 10px; display: flex; gap: 4px; flex-wrap: wrap; }
   .a-tabs a { padding: 11px 20px; border-radius: 8px; font-size: 15.5px; font-weight: 600; color: #f0d0d0; display: inline-flex; gap: 4px; align-items: center; }
   .a-tabs a:hover { background: rgba(255,255,255,.08); color: #fff; }
   .a-tabs a.on { background: #fff; color: var(--maroon); font-weight: 700; }
@@ -191,6 +192,12 @@
   const q = new URLSearchParams(location.search);
   const P = findPathway(q.get('p') || 'ai-digital-practice');
   const mi = Math.min(+(q.get('m') || 0), P.modules.length - 1);
+  // colour family of this course's pathway (burgundy / teal / gold), as on the course cards
+  const SHADES = {
+    bu: ['#591226', '#3a0b19', '#b0456a', '#891638', '#c4607f', '#a8325a'],
+    te: ['#1e6662', '#123f3d', '#52b1a9', '#3a9d96', '#7cc6bf', '#287f7a'],
+    go: ['#a8700e', '#7d5208', '#f0c466', '#e6ac32', '#f5d58f', '#d39a24'] }[FAMILY[P.id] || 'bu'];
+  ['--fd1', '--fd2', '--fl1', '--fl2', '--fl3', '--fl4'].forEach((v, i) => document.documentElement.style.setProperty(v, SHADES[i]));
   const M = P.modules[mi];
   const bi = Math.max(-1, Math.min(+(q.get('b') ?? 0), M.blocks.en.length - 1));
   const acts = getActivities(P, mi, bi);

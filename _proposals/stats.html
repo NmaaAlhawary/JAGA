@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اقتراحات شريط الأرقام | JAGA</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Kufi+Arabic:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/jaga.css?v=20261130p">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+  :root { --db: #591226; --db2: #3a0b19; --teal: #287f7a; --dteal: #123f3d; --gold: #e6ac32; --lgold: #f8e6b5; }
+  body { background: #fff; }
+  .pz-top { background: var(--ink); color: #fff; padding: 20px 0; position: sticky; top: 0; z-index: 50; }
+  .pz-top .container { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .pz-top h1 { color: #fff; font-size: 20px; }
+  .pz-top nav { display: flex; gap: 6px; }
+  .pz-top nav a { color: #ddd; font-size: 13.5px; font-weight: 700; padding: 6px 14px; border-radius: 99px; background: rgba(255,255,255,.08); }
+  .pz-top nav a:hover { background: var(--db); color: #fff; }
+  .pz-label { display: flex; align-items: center; gap: 12px; padding: 34px 0 14px; }
+  .pz-label b { background: var(--db); color: #fff; border-radius: 8px; padding: 2px 14px; font-family: var(--font-head); }
+  .pz-label strong { font-family: var(--font-head); font-size: 18px; }
+  .pz-label span { color: var(--ink-3); font-size: 14px; }
+  /* fake hero bottom so each option is seen overlapping it, as on the home page */
+  .ctx { position: relative; padding-bottom: 70px; }
+  .ctx::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 110px; background: linear-gradient(180deg, var(--cream), #f2e8e5); }
+  .ctx .container { position: relative; padding-top: 50px; }
+
+  /* A — Deep Burgundy band, gold icons */
+  .A { background: var(--db); border-radius: 26px; display: grid; grid-template-columns: repeat(4, 1fr); position: relative; overflow: hidden; box-shadow: 0 26px 60px rgba(89,18,38,.28); }
+  .A::after { content: ""; position: absolute; inset-inline-start: -40px; top: -70px; width: 240px; height: 240px; background: url(../assets/jaga-mark-white.png) center/contain no-repeat; opacity: .07; }
+  .A > div { position: relative; z-index: 1; padding: 32px 34px; display: flex; align-items: center; gap: 18px; border-inline-start: 1px solid rgba(230,172,50,.25); }
+  .A > div:first-child { border: 0; }
+  .A .i { width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid var(--gold); color: var(--gold); display: grid; place-items: center; flex-shrink: 0; }
+  .A .i [data-lucide] { width: 23px; height: 23px; }
+  .A b { display: block; font-family: var(--font-head); font-size: 40px; line-height: 1; color: #fff; }
+  .A span { display: block; margin-top: 6px; color: #f0d0d0; font-size: 14.5px; }
+
+  /* B — four floating cards, one palette colour each */
+  .B { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .B > div { background: #fff; border-radius: 22px; padding: 26px; border: 1px solid var(--line); box-shadow: 0 18px 44px rgba(89,18,38,.10); position: relative; overflow: hidden; transition: .3s; }
+  .B > div:hover { transform: translateY(-6px); }
+  .B > div::before { content: ""; position: absolute; inset-inline: 0; top: 0; height: 5px; background: var(--c); }
+  .B .row { display: flex; justify-content: space-between; align-items: center; }
+  .B b { font-family: var(--font-head); font-size: 46px; line-height: 1; color: var(--ink); }
+  .B .i { width: 50px; height: 50px; border-radius: 16px; display: grid; place-items: center; background: var(--c); color: #fff; }
+  .B .i [data-lucide] { width: 23px; height: 23px; }
+  .B span { display: block; margin-top: 14px; color: var(--ink-2); font-weight: 600; }
+
+  /* C — clean centred numbers, colour underline, no icons */
+  .C { background: #fff; border-radius: 26px; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(89,18,38,.10); display: grid; grid-template-columns: repeat(4, 1fr); padding: 30px 10px; }
+  .C > div { text-align: center; padding: 6px 10px; border-inline-start: 1px dashed var(--line); }
+  .C > div:first-child { border: 0; }
+  .C b { display: block; font-family: var(--font-head); font-size: 50px; line-height: 1.05; color: var(--db); }
+  .C i { display: block; width: 34px; height: 4px; border-radius: 4px; background: var(--c); margin: 10px auto 10px; }
+  .C span { color: var(--ink-2); font-size: 15px; font-weight: 600; }
+
+  /* D — burgundy title block + light number cells */
+  .D { display: grid; grid-template-columns: 300px 1fr; border-radius: 26px; overflow: hidden; box-shadow: 0 24px 60px rgba(89,18,38,.14); border: 1px solid var(--line); }
+  .D .side { background: linear-gradient(150deg, #6e1830, var(--db2)); color: #fff; padding: 30px 32px; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
+  .D .side::after { content: ""; position: absolute; inset-inline-start: -50px; bottom: -60px; width: 200px; height: 200px; background: url(../assets/jaga-mark-white.png) center/contain no-repeat; opacity: .1; }
+  .D .side small { color: var(--gold); font-weight: 700; font-size: 13px; }
+  .D .side h3 { color: #fff; font-size: 24px; line-height: 1.4; margin-top: 4px; }
+  .D .cells { display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; }
+  .D .cells > div { padding: 28px 24px; display: flex; flex-direction: column; gap: 10px; border-inline-start: 1px solid var(--line); }
+  .D .cells > div:first-child { border: 0; }
+  .D .i { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--bg); color: var(--c); }
+  .D .i [data-lucide] { width: 20px; height: 20px; }
+  .D b { font-family: var(--font-head); font-size: 36px; line-height: 1; color: var(--ink); }
+  .D span { color: var(--ink-2); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<div class="pz-top"><div class="container">
+  <h1>اقتراحات تصميم – شريط الأرقام (سطح المكتب)</h1>
+  <nav><a href="#A">أ</a><a href="#B">ب</a><a href="#C">ج</a><a href="#D">د</a></nav>
+</div></div>
+
+<div class="container" id="A"><div class="pz-label"><b>أ</b><strong>شريط خمري داكن + أيقونات ذهبية</strong><span>— فخم، يربط الواجهة بقسم «لماذا تتعلّم»</span></div></div>
+<div class="ctx"><div class="container"><div class="A">
+  <div><span class="i"><i data-lucide="route"></i></span><div><b>3</b><span>مسارات تدريبية</span></div></div>
+  <div><span class="i"><i data-lucide="layers"></i></span><div><b>15</b><span>مساقات تدريبية</span></div></div>
+  <div><span class="i"><i data-lucide="blocks"></i></span><div><b>86</b><span>كتلة تعلّم</span></div></div>
+  <div><span class="i"><i data-lucide="users"></i></span><div><b>7</b><span>المتعلمين</span></div></div>
+</div></div></div>
+
+<div class="container" id="B"><div class="pz-label"><b>ب</b><strong>أربع بطاقات منفصلة بألوان الهوية</strong><span>— خمري، تيل، ذهبي — حيوية وواضحة</span></div></div>
+<div class="ctx"><div class="container"><div class="B">
+  <div style="--c:#591226"><div class="row"><b>3</b><span class="i"><i data-lucide="route"></i></span></div><span>مسارات تدريبية</span></div>
+  <div style="--c:#287f7a"><div class="row"><b>15</b><span class="i"><i data-lucide="layers"></i></span></div><span>مساقات تدريبية</span></div>
+  <div style="--c:#e6ac32"><div class="row"><b>86</b><span class="i"><i data-lucide="blocks"></i></span></div><span>كتلة تعلّم</span></div>
+  <div style="--c:#123f3d"><div class="row"><b>7</b><span class="i"><i data-lucide="users"></i></span></div><span>المتعلمين</span></div>
+</div></div></div>
+
+<div class="container" id="C"><div class="pz-label"><b>ج</b><strong>أرقام كبيرة في الوسط بدون أيقونات</strong><span>— الأبسط والأنظف، خط ملوّن صغير تحت كل رقم</span></div></div>
+<div class="ctx"><div class="container"><div class="C">
+  <div style="--c:#591226"><b>3</b><i></i><span>مسارات تدريبية</span></div>
+  <div style="--c:#287f7a"><b>15</b><i></i><span>مساقات تدريبية</span></div>
+  <div style="--c:#e6ac32"><b>86</b><i></i><span>كتلة تعلّم</span></div>
+  <div style="--c:#123f3d"><b>7</b><i></i><span>المتعلمين</span></div>
+</div></div></div>
+
+<div class="container" id="D"><div class="pz-label"><b>د</b><strong>عنوان خمري جانبي + خلايا الأرقام</strong><span>— يعطي الشريط معنى «المنصة بالأرقام»</span></div></div>
+<div class="ctx"><div class="container"><div class="D">
+  <div class="side"><small>المنصة بالأرقام</small><h3>تدريب متكامل للكوادر الحكومية</h3></div>
+  <div class="cells">
+    <div style="--c:#591226;--bg:#f5e8e8"><span class="i"><i data-lucide="route"></i></span><b>3</b><span>مسارات تدريبية</span></div>
+    <div style="--c:#287f7a;--bg:#e2efee"><span class="i"><i data-lucide="layers"></i></span><b>15</b><span>مساقات تدريبية</span></div>
+    <div style="--c:#a8700e;--bg:#f8e6b5"><span class="i"><i data-lucide="blocks"></i></span><b>86</b><span>كتلة تعلّم</span></div>
+    <div style="--c:#123f3d;--bg:#e2efee"><span class="i"><i data-lucide="users"></i></span><b>7</b><span>المتعلمين</span></div>
+  </div>
+</div></div></div>
+
+<script>lucide.createIcons();</script>
+</body>
+</html>

@@ -9,7 +9,7 @@
 <title>Training Pathways | JAGA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Kufi+Arabic:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/jaga.css?v=20261130j">
+<link rel="stylesheet" href="../assets/jaga.css?v=20261130p">
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <script src="../assets/pathways.js?v=20261130e"></script>
 <!--PAGE_STYLE:pathways--><style>
@@ -47,14 +47,12 @@
   .pw-tile .see { display: inline-flex; align-items: center; gap: 10px; background: #fff; color: var(--maroon); font-weight: 800; font-size: 13.5px; padding: 9px 18px; border-radius: 999px; box-shadow: 0 10px 22px rgba(0,0,0,.18); transition: .25s; }
   .pw-tile.te0 .see { color: #287f7a; }
   .pw-tile.go0 .see { color: #8a5a00; }
-  .pw-tile.go0, .pw-tile.go0 h3 { color: #272b2d; } .pw-tile.go0 p { color: #3d3420; }
-  .pw-tile.go0 .ico, .pw-tile.go0 .field { border-color: rgba(39,43,45,.18); background: rgba(255,255,255,.35); color: #272b2d; }
-  .pw-tile.go0 .price small { color: #3d3420; }
+  .pw-tile.go0 h3, .pw-tile.go0 p, .pw-tile.go0 .price small { text-shadow: 0 1px 2px rgba(90,55,0,.35); }
   .pw-tile .see [data-lucide] { width: 16px; height: 16px; transition: .25s; }
   .pw-tile:hover .see [data-lucide] { transform: translateX(-5px); }
   [dir="ltr"] .pw-tile:hover .see [data-lucide] { transform: translateX(5px); }
   .pw-tile .price { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-  .pw-tile .price .free { font-family: var(--font-head); font-weight: 800; font-size: 15px; color: var(--green); background: #e2efee; padding: 4px 16px; border-radius: 999px; box-shadow: 0 8px 18px rgba(0,0,0,.15); }
+  .pw-tile .price .free { font-family: var(--font-head); font-weight: 800; font-size: 15px; color: #287f7a; background: #e2efee; padding: 4px 16px; border-radius: 999px; box-shadow: 0 8px 18px rgba(0,0,0,.15); }
   .pw-tile .price small { font-family: var(--font-body); font-size: 11px; font-weight: 600; color: rgba(255,255,255,.8); }
 
   @media (max-width: 1300px) { .pw-tiles { grid-template-columns: repeat(2, minmax(0, 480px)); } }
@@ -88,7 +86,6 @@
 <section class="pw-hero">
   <div class="container">
     <div>
-      <span class="kicker">e-Training Platform</span>
       <h1>Training Pathways</h1>
       <p>Integrated AI pathways for the public sector — each built from courses and learning blocks. We are working on adding more pathways soon.</p>
     </div>
